@@ -306,15 +306,22 @@ document.addEventListener('click',function(e){
     #page-reports .table{width:100%!important;min-width:0!important;border-collapse:collapse!important;font-size:10px!important;table-layout:fixed}
     #page-reports .table th,#page-reports .table td{padding:3px 4px!important;border:1px solid #cbd5e1!important;line-height:1.15!important;overflow-wrap:anywhere}
     #page-reports .table th{background:#f1f5f9!important;font-size:9.5px!important}
-    /* Căn cột cân đối: cột "Học sinh" rộng hơn, các cột số liệu đều nhau */
-    #page-reports .table th:nth-child(1),#page-reports .table td:nth-child(1){width:5%;text-align:center}
-    #page-reports .table th:nth-child(2),#page-reports .table td:nth-child(2){width:24%;text-align:left}
-    #page-reports .table th:nth-child(n+3):nth-child(-n+7),#page-reports .table td:nth-child(n+3):nth-child(-n+7){width:10%;text-align:center}
-    #page-reports .table th:nth-child(8),#page-reports .table td:nth-child(8){width:11%;text-align:center}
+    /* Căn cột cân đối cho bảng tổng hợp chung (8 cột) */
+    #page-reports .table:not(.semester-monthly-table) th:nth-child(1),#page-reports .table:not(.semester-monthly-table) td:nth-child(1){width:5%;text-align:center}
+    #page-reports .table:not(.semester-monthly-table) th:nth-child(2),#page-reports .table:not(.semester-monthly-table) td:nth-child(2){width:24%;text-align:left}
+    #page-reports .table:not(.semester-monthly-table) th:nth-child(n+3):nth-child(-n+7),#page-reports .table:not(.semester-monthly-table) td:nth-child(n+3):nth-child(-n+7){width:10%;text-align:center}
+    #page-reports .table:not(.semester-monthly-table) th:nth-child(8),#page-reports .table:not(.semester-monthly-table) td:nth-child(8){width:11%;text-align:center}
+    /* Bảng tổng hợp các tháng trong học kỳ */
+    #page-reports .table.semester-monthly-table{table-layout:auto!important;font-size:9.2px!important}
+    #page-reports .table.semester-monthly-table th,#page-reports .table.semester-monthly-table td{padding:3px 3px!important;text-align:center;vertical-align:middle}
+    #page-reports .table.semester-monthly-table th:nth-child(3),#page-reports .table.semester-monthly-table td:nth-child(3){text-align:left!important;min-width:115px}
+    #page-reports .no-print{display:none!important}
+    #page-reports .semester-sign-block{display:flex!important;justify-content:flex-end;margin-top:14px;font-size:11px;page-break-inside:avoid}
+    body.print-monthly-conduct-only #reportCards,body.print-monthly-conduct-only #reportGeneralCard{display:none!important}
     #page-reports thead{display:table-header-group}
     #page-reports tfoot{display:table-footer-group}
     #page-reports tbody tr{break-inside:avoid;page-break-inside:avoid}
-    #page-reports .badge{padding:2px 6px!important;font-size:9.5px!important;border-radius:999px!important}
+    #page-reports .badge{padding:2px 6px!important;font-size:9px!important;border-radius:999px!important}
   }
 </style>
 
@@ -666,16 +673,16 @@ select option{background:#fff!important;color:#202124!important}
 <style id="student-table-grid-mobile-v1">
 @media (max-width:680px){
 #page-students .table-wrap,#page-attendance .table-wrap,#page-conduct .table-wrap,#page-competition .table-wrap,#page-reports .table-wrap,#page-profile .table-wrap-wrap,.guest-student-conduct .table-wrap{overflow:visible!important;width:100%!important;max-width:100%!important}
-#page-students .table-wrap>.table,#page-attendance .table-wrap>.table,#page-conduct .table-wrap>.table:not(.guide-table),#page-competition .table-wrap>.table,#page-reports .table-wrap>.table,#page-profile .table-wrap>.table-wrap>.table,.guest-student-conduct .table-wrap>.table{display:block!important;width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important}
-#page-students .table-wrap>.table thead,#page-attendance .table-wrap>.table thead,#page-conduct .table-wrap>.table:not(.guide-table) thead,#page-competition .table-wrap>.table thead,#page-reports .table-wrap>.table thead,#page-profile .table-wrap>.table thead-wrap>.table thead,.guest-student-conduct .table-wrap>.table thead{display:none!important}
-#page-students .table-wrap>.table tbody,#page-attendance .table-wrap>.table tbody,#page-conduct .table-wrap>.table:not(.guide-table) tbody,#page-competition .table-wrap>.table tbody,#page-reports .table-wrap>.table tbody,#page-profile .table-wrap>.table tbody-wrap>.table tbody,.guest-student-conduct .table-wrap>.table tbody{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#page-students .table-wrap>.table tr,#page-attendance .table-wrap>.table tr,#page-conduct .table-wrap>.table:not(.guide-table) tr,#page-competition .table-wrap>.table tr,#page-reports .table-wrap>.table tr,#page-profile .table-wrap>.table tr-wrap>.table tr,.guest-student-conduct .table-wrap>.table tr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0!important;background:#fff!important;border:1px solid #d9d9d6!important;border-radius:12px!important;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.04)}
-#page-students .table-wrap>.table td,#page-attendance .table-wrap>.table td,#page-conduct .table-wrap>.table:not(.guide-table) td,#page-competition .table-wrap>.table td,#page-reports .table-wrap>.table td,#page-profile .table-wrap>.table td-wrap>.table td,.guest-student-conduct .table-wrap>.table td{display:flex!important;align-items:flex-start;gap:6px;min-width:0!important;width:auto!important;padding:9px 10px!important;background:#fff!important;color:#202124!important;border:0!important;border-bottom:1px solid #ececea!important;overflow-wrap:anywhere;word-break:break-word}
-#page-students .table-wrap>.table td::before,#page-attendance .table-wrap>.table td::before,#page-conduct .table-wrap>.table:not(.guide-table) td::before,#page-competition .table-wrap>.table td::before,#page-reports .table-wrap>.table td::before,#page-profile .table-wrap>.table td::before-wrap>.table td::before,.guest-student-conduct .table-wrap>.table td::before{content:attr(data-label);flex:0 0 42%;font-size:11px;line-height:1.35;font-weight:800;color:#5f6368}
-#page-students .table-wrap>.table td[colspan],#page-attendance .table-wrap>.table td[colspan],#page-conduct .table-wrap>.table td[colspan],#page-competition .table-wrap>.table td[colspan],#page-reports .table-wrap>.table td[colspan]{grid-column:1/-1}
-#page-students .table-wrap>.table td[colspan]::before,#page-attendance .table-wrap>.table td[colspan]::before,#page-conduct .table-wrap>.table td[colspan]::before,#page-competition .table-wrap>.table td[colspan]::before,#page-reports .table-wrap>.table td[colspan]::before{display:none}
+#page-students .table-wrap>.table,#page-attendance .table-wrap>.table,#page-conduct .table-wrap>.table:not(.guide-table),#page-competition .table-wrap>.table,#page-reports .table-wrap>.table:not(.semester-monthly-table),#page-profile .table-wrap>.table-wrap>.table,.guest-student-conduct .table-wrap>.table{display:block!important;width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important}
+#page-students .table-wrap>.table thead,#page-attendance .table-wrap>.table thead,#page-conduct .table-wrap>.table:not(.guide-table) thead,#page-competition .table-wrap>.table thead,#page-reports .table-wrap>.table:not(.semester-monthly-table) thead,#page-profile .table-wrap>.table thead-wrap>.table thead,.guest-student-conduct .table-wrap>.table thead{display:none!important}
+#page-students .table-wrap>.table tbody,#page-attendance .table-wrap>.table tbody,#page-conduct .table-wrap>.table:not(.guide-table) tbody,#page-competition .table-wrap>.table tbody,#page-reports .table-wrap>.table:not(.semester-monthly-table) tbody,#page-profile .table-wrap>.table tbody-wrap>.table tbody,.guest-student-conduct .table-wrap>.table tbody{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#page-students .table-wrap>.table tr,#page-attendance .table-wrap>.table tr,#page-conduct .table-wrap>.table:not(.guide-table) tr,#page-competition .table-wrap>.table tr,#page-reports .table-wrap>.table:not(.semester-monthly-table) tr,#page-profile .table-wrap>.table tr-wrap>.table tr,.guest-student-conduct .table-wrap>.table tr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0!important;background:#fff!important;border:1px solid #d9d9d6!important;border-radius:12px!important;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.04)}
+#page-students .table-wrap>.table td,#page-attendance .table-wrap>.table td,#page-conduct .table-wrap>.table:not(.guide-table) td,#page-competition .table-wrap>.table td,#page-reports .table-wrap>.table:not(.semester-monthly-table) td,#page-profile .table-wrap>.table td-wrap>.table td,.guest-student-conduct .table-wrap>.table td{display:flex!important;align-items:flex-start;gap:6px;min-width:0!important;width:auto!important;padding:9px 10px!important;background:#fff!important;color:#202124!important;border:0!important;border-bottom:1px solid #ececea!important;overflow-wrap:anywhere;word-break:break-word}
+#page-students .table-wrap>.table td::before,#page-attendance .table-wrap>.table td::before,#page-conduct .table-wrap>.table:not(.guide-table) td::before,#page-competition .table-wrap>.table td::before,#page-reports .table-wrap>.table:not(.semester-monthly-table) td::before,#page-profile .table-wrap>.table td::before-wrap>.table td::before,.guest-student-conduct .table-wrap>.table td::before{content:attr(data-label);flex:0 0 42%;font-size:11px;line-height:1.35;font-weight:800;color:#5f6368}
+#page-students .table-wrap>.table td[colspan],#page-attendance .table-wrap>.table td[colspan],#page-conduct .table-wrap>.table td[colspan],#page-competition .table-wrap>.table td[colspan],#page-reports .table-wrap>.table:not(.semester-monthly-table) td[colspan]{grid-column:1/-1}
+#page-students .table-wrap>.table td[colspan]::before,#page-attendance .table-wrap>.table td[colspan]::before,#page-conduct .table-wrap>.table td[colspan]::before,#page-competition .table-wrap>.table td[colspan]::before,#page-reports .table-wrap>.table:not(.semester-monthly-table) td[colspan]::before{display:none}
 }
-@media (max-width:420px){#page-students .table-wrap>.table tbody,#page-attendance .table-wrap>.table tbody,#page-conduct .table-wrap>.table:not(.guide-table) tbody,#page-competition .table-wrap>.table tbody,#page-reports .table-wrap>.table tbody,#page-profile .table-wrap>.table tbody-wrap>.table tbody,.guest-student-conduct .table-wrap>.table tbody{grid-template-columns:1fr}}
+@media (max-width:420px){#page-students .table-wrap>.table tbody,#page-attendance .table-wrap>.table tbody,#page-conduct .table-wrap>.table:not(.guide-table) tbody,#page-competition .table-wrap>.table tbody,#page-reports .table-wrap>.table:not(.semester-monthly-table) tbody,#page-profile .table-wrap>.table tbody-wrap>.table tbody,.guest-student-conduct .table-wrap>.table tbody{grid-template-columns:1fr}}
 </style>
 
 <style id="competition-picker-visibility-fix">
@@ -1062,8 +1069,71 @@ body.cm-admin-hub .cm-bottom-nav,body.cm-admin-hub #aiFloatingBtn{display:none!i
       
 
       <section id="page-conduct" class="page">
-        <div class="page-head"><div><h2>Rèn luyện</h2><div class="muted">Điểm cộng, điểm trừ, thành tích và vi phạm</div></div><button class="btn" onclick="openConduct()">+ Ghi nhận</button></div>
-        <div class="toolbar"><input id="conductSearch" placeholder="🔎 Tìm kiếm..." oninput="renderConduct()"><select id="conductStatus" onchange="renderConduct()"><option value="">Tất cả</option><option value="approved">Đã duyệt</option><option value="pending">Chờ duyệt</option></select></div>
+        <div class="page-head">
+          <div><h2>Rèn luyện</h2><div class="muted">Quản lý điểm cộng, điểm trừ, thành tích và vi phạm gọn gàng theo từng Tuần / Tháng</div></div>
+          <div class="actions">
+            <button class="btn secondary" type="button" onclick="openSemesterMonthlyReportFromConduct()">📊 Bảng RL Học kỳ (Theo tháng)</button>
+            <button class="btn" type="button" onclick="openConduct()">+ Ghi nhận</button>
+          </div>
+        </div>
+
+        <div class="card conduct-period-card" id="conductPeriodBar">
+          <div class="conduct-period-controls">
+            <div class="conduct-mode-group">
+              <label for="conductPeriodMode">Chế độ quản lý</label>
+              <select id="conductPeriodMode" onchange="onConductPeriodModeChange()">
+                <option value="week" selected>📅 Theo Tuần học</option>
+                <option value="month">🗓️ Theo Tháng</option>
+                <option value="all">📚 Tất cả (Cả năm học)</option>
+              </select>
+            </div>
+
+            <div class="conduct-nav-group" id="conductWeekWrap">
+              <label for="conductWeekSelect">Chọn tuần cần xem / duyệt</label>
+              <div class="conduct-stepper">
+                <button class="btn secondary small" type="button" onclick="stepConductPeriod(-1)" title="Tuần trước">◀</button>
+                <select id="conductWeekSelect" onchange="renderConduct()"></select>
+                <button class="btn secondary small" type="button" onclick="stepConductPeriod(1)" title="Tuần tiếp theo">▶</button>
+                <button class="btn secondary small" type="button" onclick="jumpConductCurrentPeriod()">📍 Tuần hiện tại</button>
+              </div>
+            </div>
+
+            <div class="conduct-nav-group hidden" id="conductMonthWrap">
+              <label for="conductMonthSelect">Chọn tháng cần xem / duyệt</label>
+              <div class="conduct-stepper">
+                <button class="btn secondary small" type="button" onclick="stepConductPeriod(-1)" title="Tháng trước">◀</button>
+                <select id="conductMonthSelect" onchange="renderConduct()"></select>
+                <button class="btn secondary small" type="button" onclick="stepConductPeriod(1)" title="Tháng tiếp theo">▶</button>
+                <button class="btn secondary small" type="button" onclick="jumpConductCurrentPeriod()">📍 Tháng này</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="conductPendingAlert" class="conduct-pending-banner hidden"></div>
+          <div id="conductPeriodStats" class="conduct-period-stats"></div>
+        </div>
+
+        <div class="toolbar conduct-filter-toolbar">
+          <input id="conductSearch" placeholder="🔎 Tìm học sinh, mã HS, nội dung..." oninput="renderConduct()">
+          <select id="conductGroupFilter" onchange="renderConduct()">
+            <option value="">Tất cả tổ</option>
+            <option value="1">Tổ 1</option>
+            <option value="2">Tổ 2</option>
+            <option value="3">Tổ 3</option>
+            <option value="4">Tổ 4</option>
+          </select>
+          <select id="conductTypeFilter" onchange="renderConduct()">
+            <option value="">Tất cả phân loại</option>
+            <option value="minus">🔻 Chỉ điểm trừ / vi phạm</option>
+            <option value="plus">🔺 Chỉ điểm cộng / khen thưởng</option>
+            <option value="manual">✍️ Chỉ ghi nhận thủ công (ẩn cộng tự động)</option>
+          </select>
+          <select id="conductStatus" onchange="renderConduct()">
+            <option value="">Tất cả trạng thái</option>
+            <option value="approved">Đã duyệt</option>
+            <option value="pending">Chờ duyệt</option>
+          </select>
+        </div>
         <div class="table-wrap"><table class="table"><thead><tr><th>Ngày</th><th>Học sinh</th><th>Loại</th><th>Nội dung</th><th>Điểm</th><th>Người nhập</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="conductBody"></tbody></table></div>
 
         <div class="card conduct-guide" style="margin-top:16px">
@@ -1109,14 +1179,61 @@ body.cm-admin-hub .cm-bottom-nav,body.cm-admin-hub #aiFloatingBtn{display:none!i
 </section>
 
       <section id="page-reports" class="page">
-        <div class="page-head"><div><h2>Báo cáo tổng hợp</h2><div class="muted">Chọn Tuần · Tháng · Học kỳ 1 · Học kỳ 2 · Cả năm để xem và in báo cáo</div></div><div class="actions"><button class="btn" onclick="printSelectedReport()">🖨 In báo cáo / PDF</button><button class="btn secondary admin-only" onclick="exportBackup()">💾 Sao lưu JSON</button></div></div>
+        <div class="page-head">
+          <div><h2>Báo cáo tổng hợp</h2><div class="muted">Chọn Tuần · Tháng · Học kỳ 1 · Học kỳ 2 · Cả năm để xem, rà soát các tháng và xuất báo cáo</div></div>
+          <div class="actions">
+            <button class="btn" type="button" onclick="printSelectedReport()">🖨 In báo cáo / PDF</button>
+            <button class="btn secondary" type="button" onclick="exportCurrentReportExcel()">📗 Xuất Excel (.xlsx)</button>
+            <button class="btn secondary" type="button" onclick="exportCurrentReportWord()">📘 Xuất Word (.doc)</button>
+            <button class="btn secondary admin-only" type="button" onclick="exportBackup()">💾 Sao lưu JSON</button>
+          </div>
+        </div>
         <div class="report-period-box">
-          <div class="field" style="min-width:280px;flex:1 1 320px"><label>Loại báo cáo / giai đoạn</label><select id="reportPeriod" onchange="updateReportPeriodUI();renderReports()"></select></div>
+          <div class="field" style="min-width:260px;flex:1 1 300px"><label>Loại báo cáo / giai đoạn</label><select id="reportPeriod" onchange="updateReportPeriodUI();renderReports()"></select></div>
           <div class="field period-extra" id="reportMonthBox"><label>Tháng</label><select id="reportMonth" onchange="renderReports()"></select></div>
+          <div class="field" style="flex:1 1 360px">
+            <label>📋 Xem nhanh Bảng tổng hợp rèn luyện các tháng trong Học kỳ</label>
+            <div class="semester-quick-pills">
+              <button class="btn secondary small" type="button" id="btnQuickSemHKI" onclick="quickSelectSemesterReport('hki')">📊 Học kỳ 1 (Theo tháng)</button>
+              <button class="btn secondary small" type="button" id="btnQuickSemHKII" onclick="quickSelectSemesterReport('hkii')">📊 Học kỳ 2 (Theo tháng)</button>
+              <button class="btn secondary small" type="button" id="btnQuickSemYear" onclick="quickSelectSemesterReport('year')">📚 Cả năm (Theo tháng)</button>
+            </div>
+          </div>
         </div>
         <div class="report-title-print" id="reportPrintTitle"></div>
         <div class="grid cards" id="reportCards"></div>
-        <div class="card" style="margin-top:16px"><h3>📈 Tổng hợp theo học sinh</h3><div class="table-wrap"><table class="table"><thead><tr><th>STT</th><th>Học sinh</th><th>Có mặt</th><th>Nghỉ phép</th><th>Nghỉ KP</th><th>Đi muộn</th><th>Điểm RL</th><th>Hạnh kiểm</th></tr></thead><tbody id="reportBody"></tbody></table></div></div>
+
+        <div class="card hidden" id="semesterMonthlyReportCard" style="margin-top:16px">
+          <div class="semester-monthly-head">
+            <div>
+              <h3 id="semesterMonthlyTitle" style="margin:0">📋 Bảng tổng hợp rèn luyện các tháng trong Học kỳ</h3>
+              <div class="muted" id="semesterMonthlySub" style="margin-top:4px">Tổng hợp điểm và xếp loại rèn luyện từng tháng vào chung một bảng để GVCN rà soát, đối chiếu và đánh giá từng học sinh.</div>
+            </div>
+            <div class="actions no-print" style="flex-wrap:wrap">
+              <button class="btn small" type="button" onclick="exportSemesterMonthlyConductExcel()">📗 Xuất Excel Bảng tháng</button>
+              <button class="btn secondary small" type="button" onclick="exportSemesterMonthlyConductWord()">📘 Xuất Word Bảng tháng</button>
+              <button class="btn secondary small" type="button" onclick="printSemesterMonthlyConductOnly()">🖨 In / PDF riêng bảng này</button>
+            </div>
+          </div>
+          <div class="mini no-print" style="margin:8px 0 10px">💡 Mẹo: Bấm vào dòng điểm của học sinh để đối chiếu ngay chi tiết từng lần cộng/trừ điểm của em đó trong kỳ.</div>
+          <div class="table-wrap semester-monthly-wrap">
+            <table class="table semester-monthly-table" id="semesterMonthlyTable">
+              <thead id="semesterMonthlyHead"></thead>
+              <tbody id="semesterMonthlyBody"></tbody>
+              <tfoot id="semesterMonthlyFoot"></tfoot>
+            </table>
+          </div>
+          <div class="semester-sign-block" style="display:none">
+            <div style="text-align:center;min-width:220px">
+              <div id="semesterSignDate" style="font-style:italic"></div>
+              <div style="font-weight:700;margin-top:4px">GIÁO VIÊN CHỦ NHIỆM</div>
+              <div style="height:52px"></div>
+              <div id="semesterSignTeacher" style="font-weight:700"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="reportGeneralCard" style="margin-top:16px"><h3>📈 Tổng hợp chuyên cần &amp; rèn luyện theo học sinh</h3><div class="table-wrap"><table class="table report-general-table"><thead><tr><th>STT</th><th>Học sinh</th><th>Có mặt</th><th>Nghỉ phép</th><th>Nghỉ KP</th><th>Đi muộn</th><th>Điểm RL</th><th>Hạnh kiểm</th></tr></thead><tbody id="reportBody"></tbody></table></div></div>
       </section>
 
       <section id="page-parentmsg" class="page">
@@ -2336,14 +2453,233 @@ async function saveConduct(){
    // vẫn bị gọi 2 lần với NỘI DUNG GIỐNG HỆT trong vài giây, không tạo thêm bản ghi trùng.
    const recentDuplicate=(state.conduct||[]).some(r=>r.studentId===sid&&r.type===type&&r.content===content&&Number(r.points)===pts&&r.by===currentUser.username&&r.createdAt&&(Date.now()-new Date(r.createdAt).getTime())<8000);
    if(recentDuplicate){closeModal('conductModal');return;}
-   const x={id:crypto.randomUUID(),date:document.getElementById('cDate').value,studentId:sid,type,content,points:pts,by:currentUser.username,status:isAdmin()?'approved':'pending',createdAt:new Date().toISOString()};
-   state.conduct.push(x);saveData();await pushCloud();log(`Ghi nhận rèn luyện cho ${state.students.find(s=>s.id===sid)?.name||''}`);closeModal('conductModal');renderAll();
+   const recDate=document.getElementById('cDate').value;
+   const x={id:crypto.randomUUID(),date:recDate,studentId:sid,type,content,points:pts,by:currentUser.username,status:isAdmin()?'approved':'pending',createdAt:new Date().toISOString()};
+   state.conduct.push(x);
+   syncConductFilterToDate(recDate);
+   saveData();await pushCloud();log(`Ghi nhận rèn luyện cho ${state.students.find(s=>s.id===sid)?.name||''}`);closeModal('conductModal');renderAll();
  }finally{
    conductSaving=false;
    if(btn){btn.disabled=false;btn.textContent=btnOriginalText||'Lưu';}
  }
 }
-function renderConduct(){try{renderConductGuideTable()}catch(e){console.warn(e)}const q=(document.getElementById('conductSearch').value||'').toLowerCase(),st=document.getElementById('conductStatus').value||'';let a=state.conduct||[];if(currentUser?.role?.startsWith('to'))a=a.filter(x=>state.students.find(s=>s.id===x.studentId)?.group==currentUser.role.replace('to',''));a=a.filter(x=>(!q||`${x.content} ${state.students.find(s=>s.id===x.studentId)?.name||''}`.toLowerCase().includes(q))&&(!st||x.status===st));document.getElementById('conductBody').innerHTML=a.length?a.slice().reverse().map(x=>{const s=state.students.find(s=>s.id===x.studentId)||{};return `<tr><td>${fmtDate(x.date)}</td><td>${esc(s.name||'')}</td><td>${esc(x.type)}</td><td>${esc(x.content)}</td><td><b>${Number(x.points).toFixed(1)}</b></td><td>${esc(x.by)}</td><td><span class="badge ${x.status==='approved'?'b-green':'b-yellow'}">${x.status==='approved'?'Đã duyệt':'Chờ duyệt'}</span></td><td>${canEditConductRecord(x)?`<button class="btn small secondary" onclick="editConduct('${x.id}')">✏️ Sửa</button>`:''} ${isAdmin()&&x.status==='pending'?`<button class="btn small success" onclick="approveConduct('${x.id}')">Duyệt</button>`:''} ${isAdmin()?`<button class="btn small danger" onclick="deleteConduct('${x.id}')">Xóa</button>`:''}</td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Chưa có bản ghi.</td></tr>'}
+function defaultConductWeekNumber(){
+ const t=today(), wk=academicWeekNumber(t);
+ if(wk)return Math.min(35,Math.max(1,wk));
+ if(t<BIBI_ACADEMIC_START)return 1;
+ return 35;
+}
+function getConductAvailableMonths(){
+ const set=new Set();
+ allAcademicWeeks().filter(w=>w.number>=1&&w.number<=35).forEach(w=>{const ym=isoDate(w.start).slice(0,7);if(ym)set.add(ym);});
+ (state?.conduct||[]).forEach(x=>{const ym=String(x?.date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(ym))set.add(ym);});
+ set.add(today().slice(0,7));
+ return [...set].sort();
+}
+function ensureConductPeriodSelectors(){
+ const modeEl=document.getElementById('conductPeriodMode');
+ const wkEl=document.getElementById('conductWeekSelect');
+ const moEl=document.getElementById('conductMonthSelect');
+ if(!modeEl||!wkEl||!moEl)return;
+ const prevWk=wkEl.value;
+ let wkHtml='<optgroup label="Học kỳ 1 · Tuần 01–19">';
+ for(let n=1;n<=19;n++){
+   const r=academicWeekRange(n);
+   if(r)wkHtml+=`<option value="${n}">Tuần ${String(n).padStart(2,'0')} · ${fmtDate(isoDate(r.start))}–${fmtDate(isoDate(r.end))}</option>`;
+ }
+ wkHtml+='</optgroup><optgroup label="Học kỳ 2 · Tuần 20–35">';
+ for(let n=20;n<=35;n++){
+   const r=academicWeekRange(n);
+   if(r)wkHtml+=`<option value="${n}">Tuần ${String(n).padStart(2,'0')} · ${fmtDate(isoDate(r.start))}–${fmtDate(isoDate(r.end))}</option>`;
+ }
+ wkHtml+='</optgroup>';
+ wkEl.innerHTML=wkHtml;
+ const defWk=String(defaultConductWeekNumber());
+ wkEl.value=(prevWk&&wkEl.querySelector(`option[value="${CSS.escape(prevWk)}"]`))?prevWk:defWk;
+
+ const months=getConductAvailableMonths();
+ const prevMo=moEl.value;
+ moEl.innerHTML=months.map(ym=>{const [y,m]=ym.split('-');return `<option value="${ym}">Tháng ${m}/${y}</option>`;}).join('');
+ const curMo=today().slice(0,7);
+ moEl.value=(prevMo&&months.includes(prevMo))?prevMo:(months.includes(curMo)?curMo:(months[months.length-1]||''));
+
+ const mode=modeEl.value||'week';
+ document.getElementById('conductWeekWrap')?.classList.toggle('hidden',mode!=='week');
+ document.getElementById('conductMonthWrap')?.classList.toggle('hidden',mode!=='month');
+}
+function syncConductFilterToDate(dateStr){
+ if(!dateStr)return;
+ ensureConductPeriodSelectors();
+ const mode=document.getElementById('conductPeriodMode')?.value||'week';
+ if(mode==='week'){
+   const wk=academicWeekNumber(dateStr);
+   const wkEl=document.getElementById('conductWeekSelect');
+   if(wk&&wk>=1&&wk<=35&&wkEl)wkEl.value=String(wk);
+ }else if(mode==='month'){
+   const ym=String(dateStr).slice(0,7);
+   const moEl=document.getElementById('conductMonthSelect');
+   if(moEl&&ym){ensureConductPeriodSelectors();if([...moEl.options].some(o=>o.value===ym))moEl.value=ym;}
+ }
+}
+function onConductPeriodModeChange(){
+ ensureConductPeriodSelectors();
+ renderConduct();
+}
+function stepConductPeriod(delta){
+ ensureConductPeriodSelectors();
+ const mode=document.getElementById('conductPeriodMode')?.value||'week';
+ if(mode==='week'){
+   const wkEl=document.getElementById('conductWeekSelect');if(!wkEl)return;
+   const next=Math.min(35,Math.max(1,(Number(wkEl.value)||1)+delta));
+   wkEl.value=String(next);
+ }else if(mode==='month'){
+   const moEl=document.getElementById('conductMonthSelect');if(!moEl)return;
+   const opts=[...moEl.options].map(o=>o.value);
+   const idx=opts.indexOf(moEl.value);
+   const nextIdx=Math.min(opts.length-1,Math.max(0,(idx>=0?idx:0)+delta));
+   if(opts[nextIdx])moEl.value=opts[nextIdx];
+ }
+ renderConduct();
+}
+function jumpConductCurrentPeriod(){
+ const modeEl=document.getElementById('conductPeriodMode');
+ const mode=modeEl?.value||'week';
+ ensureConductPeriodSelectors();
+ if(mode==='week'){
+   const wkEl=document.getElementById('conductWeekSelect');
+   if(wkEl)wkEl.value=String(defaultConductWeekNumber());
+ }else if(mode==='month'){
+   const moEl=document.getElementById('conductMonthSelect');
+   const curMo=today().slice(0,7);
+   if(moEl&&[...moEl.options].some(o=>o.value===curMo))moEl.value=curMo;
+ }
+ renderConduct();
+}
+function showAllPendingConduct(){
+ const modeEl=document.getElementById('conductPeriodMode');
+ const stEl=document.getElementById('conductStatus');
+ const tpEl=document.getElementById('conductTypeFilter');
+ const grEl=document.getElementById('conductGroupFilter');
+ const qEl=document.getElementById('conductSearch');
+ if(modeEl)modeEl.value='all';
+ if(stEl)stEl.value='pending';
+ if(tpEl)tpEl.value='';
+ if(grEl)grEl.value='';
+ if(qEl)qEl.value='';
+ ensureConductPeriodSelectors();
+ renderConduct();
+}
+async function approveAllFilteredConduct(){
+ if(!isAdmin()){alert('🔒 Chỉ GVCN được duyệt rèn luyện.');return}
+ const ids=window.__currentFilteredPendingConductIds||[];
+ if(!ids.length){alert('Không có bản ghi chờ duyệt nào trong danh sách đang xem.');return}
+ if(!confirm(`Duyệt toàn bộ ${ids.length} bản ghi rèn luyện đang chờ duyệt trong danh sách này?`))return;
+ let count=0;
+ (state.conduct||[]).forEach(x=>{if(x&&x.status==='pending'&&ids.includes(x.id)){x.status='approved';count++;}});
+ if(count){
+   saveData();await pushCloud();
+   log(`GVCN duyệt hàng loạt ${count} bản ghi rèn luyện`);
+   renderAll();
+ }
+}
+function openSemesterMonthlyReportFromConduct(){
+ const wk=defaultConductWeekNumber();
+ const sem=wk>=20?'hkii':'hki';
+ showPage('reports');
+ if(typeof quickSelectSemesterReport==='function')quickSelectSemesterReport(sem,true);
+}
+function renderConduct(){
+ try{renderConductGuideTable()}catch(e){console.warn(e)}
+ ensureConductPeriodSelectors();
+ const mode=document.getElementById('conductPeriodMode')?.value||'week';
+ const wkVal=Number(document.getElementById('conductWeekSelect')?.value)||defaultConductWeekNumber();
+ const moVal=document.getElementById('conductMonthSelect')?.value||today().slice(0,7);
+ const q=(document.getElementById('conductSearch')?.value||'').toLowerCase().trim();
+ const grp=document.getElementById('conductGroupFilter')?.value||'';
+ const tp=document.getElementById('conductTypeFilter')?.value||'';
+ const st=document.getElementById('conductStatus')?.value||'';
+
+ const studentMap=new Map((state.students||[]).map(s=>[s.id,s]));
+ let baseList=(state.conduct||[]).slice();
+ if(currentUser?.role?.startsWith('to')){
+   const roleGrp=currentUser.role.replace('to','');
+   baseList=baseList.filter(x=>String(studentMap.get(x.studentId)?.group||'')===String(roleGrp));
+ }
+ const totalPendingAll=baseList.filter(x=>x.status==='pending').length;
+
+ // Lọc theo giai đoạn Tuần / Tháng / Tất cả
+ let periodLabelText='Cả năm học';
+ let periodList=baseList;
+ if(mode==='week'){
+   const r=academicWeekRange(wkVal);
+   if(r){
+     const sIso=isoDate(r.start), eIso=isoDate(r.end);
+     periodLabelText=`Tuần ${String(wkVal).padStart(2,'0')} (${fmtDate(sIso)}–${fmtDate(eIso)})`;
+     periodList=baseList.filter(x=>x.date&&x.date>=sIso&&x.date<=eIso);
+   }
+ }else if(mode==='month'){
+   const [yy,mm]=(moVal||'').split('-');
+   periodLabelText=yy&&mm?`Tháng ${mm}/${yy}`:'Theo tháng';
+   periodList=baseList.filter(x=>String(x.date||'').slice(0,7)===moVal);
+ }
+
+ // Cảnh báo nếu có bản ghi chờ duyệt nằm ngoài tuần/tháng đang xem
+ const pendingInPeriod=periodList.filter(x=>x.status==='pending').length;
+ const pendingOutside=Math.max(0,totalPendingAll-pendingInPeriod);
+ const alertEl=document.getElementById('conductPendingAlert');
+ if(alertEl){
+   if(pendingOutside>0&&mode!=='all'){
+     alertEl.classList.remove('hidden');
+     alertEl.innerHTML=`<span>🔔 Có <b>${pendingOutside}</b> bản ghi chờ duyệt ở tuần/tháng khác.</span><button class="btn small warning" type="button" onclick="showAllPendingConduct()">Xem tất cả chờ duyệt (${totalPendingAll})</button>`;
+   }else{
+     alertEl.classList.add('hidden');
+     alertEl.innerHTML='';
+   }
+ }
+
+ // Thống kê nhanh trong giai đoạn đang chọn
+ const plusItems=periodList.filter(x=>Number(x.points||0)>0);
+ const minusItems=periodList.filter(x=>Number(x.points||0)<0);
+ const plusSum=plusItems.reduce((s,x)=>s+Number(x.points||0),0);
+ const minusSum=minusItems.reduce((s,x)=>s+Number(x.points||0),0);
+
+ // Áp dụng bộ lọc chi tiết (Tìm kiếm, Tổ, Phân loại, Trạng thái)
+ let a=periodList.filter(x=>{
+   const s=studentMap.get(x.studentId)||{};
+   if(grp&&String(s.group||'')!==grp)return false;
+   if(tp==='minus'&&!(Number(x.points||0)<0))return false;
+   if(tp==='plus'&&!(Number(x.points||0)>0))return false;
+   if(tp==='manual'&&x.source==='weekly_auto_bonus')return false;
+   if(st&&x.status!==st)return false;
+   if(q&&!`${x.content||''} ${x.type||''} ${s.name||''} ${s.code||''}`.toLowerCase().includes(q))return false;
+   return true;
+ });
+
+ const filteredPendingIds=a.filter(x=>x.status==='pending').map(x=>x.id);
+ window.__currentFilteredPendingConductIds=filteredPendingIds;
+
+ const statsEl=document.getElementById('conductPeriodStats');
+ if(statsEl){
+   statsEl.innerHTML=`
+     <div class="cps-item"><span class="cps-label">📌 Đang xem: ${esc(periodLabelText)}</span><b class="cps-val">${a.length}${a.length!==periodList.length?` / ${periodList.length}`:''} bản ghi</b></div>
+     <div class="cps-item good"><span class="cps-label">🔺 Điểm cộng / Khen thưởng</span><b class="cps-val">${plusItems.length} lượt (+${plusSum.toFixed(1)}đ)</b></div>
+     <div class="cps-item bad"><span class="cps-label">🔻 Điểm trừ / Vi phạm</span><b class="cps-val">${minusItems.length} lượt (${minusSum.toFixed(1)}đ)</b></div>
+     <div class="cps-item warn"><span class="cps-label">⏳ Chờ GVCN duyệt</span><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b class="cps-val">${pendingInPeriod} bản ghi</b>${isAdmin()&&filteredPendingIds.length?`<button class="btn small success" type="button" onclick="approveAllFilteredConduct()">✅ Duyệt tất cả (${filteredPendingIds.length})</button>`:''}</div></div>
+   `;
+ }
+
+ // Sắp xếp mới nhất lên trên theo ngày rồi thời điểm tạo
+ a.sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))||String(y.createdAt||'').localeCompare(String(x.createdAt||'')));
+
+ document.getElementById('conductBody').innerHTML=a.length?a.map(x=>{
+   const s=studentMap.get(x.studentId)||{};
+   const pts=Number(x.points||0);
+   const ptsText=(pts>0?'+':'')+pts.toFixed(1);
+   const ptsStyle=pts>0?'color:#15803d':(pts<0?'color:#b91c1c':'');
+   return `<tr><td>${fmtDate(x.date)}</td><td><b>${esc(s.name||'')}</b>${s.group?`<div class="mini">Mã: ${esc(s.code||'')} · Tổ ${esc(s.group)}</div>`:''}</td><td>${esc(x.type)}</td><td>${esc(x.content)}</td><td><b style="${ptsStyle}">${ptsText}</b></td><td>${esc(x.by)}</td><td><span class="badge ${x.status==='approved'?'b-green':'b-yellow'}">${x.status==='approved'?'Đã duyệt':'Chờ duyệt'}</span></td><td>${canEditConductRecord(x)?`<button class="btn small secondary" onclick="editConduct('${x.id}')">✏️ Sửa</button>`:''} ${isAdmin()&&x.status==='pending'?`<button class="btn small success" onclick="approveConduct('${x.id}')">Duyệt</button>`:''} ${isAdmin()?`<button class="btn small danger" onclick="deleteConduct('${x.id}')">Xóa</button>`:''}</td></tr>`;
+ }).join(''):`<tr><td colspan="8" class="empty">Không có bản ghi rèn luyện nào trong <b>${esc(periodLabelText)}</b> khớp bộ lọc hiện tại.</td></tr>`;
+ try{decorateResponsiveStudentTables(document.getElementById('page-conduct'))}catch(e){}
+}
 async function approveConduct(id){if(!isAdmin()){alert('🔒 Chỉ GVCN được duyệt rèn luyện.');return}const x=state.conduct.find(x=>x.id===id);if(x){x.status='approved';saveData();await pushCloud();log('GVCN duyệt một bản ghi rèn luyện');renderAll()}}
 async function deleteConduct(id){if(!isAdmin()){alert('🔒 Chỉ GVCN được xóa bản ghi rèn luyện.');return}const record=(state.conduct||[]).find(x=>x.id===id);if(record?.source==='attendance_auto'){alert('🔒 Bản ghi này được đồng bộ từ điểm danh. Hãy sửa trạng thái điểm danh để hệ thống tự cập nhật điểm rèn luyện.');return}if(!confirm('Xóa bản ghi này?'))return;state.conduct=state.conduct.filter(x=>x.id!==id);saveData();await pushCloud();renderAll()}
 function conductPoints(sid){return (state.conduct||[]).filter(x=>x.studentId===sid&&x.status==='approved').reduce((a,x)=>a+Number(x.points||0),0)}
@@ -2618,8 +2954,8 @@ function weeklyConductInfo(sid,weekNumber){
   const score=r?conductWeeklyScore(sid,r.start):getConductRules().base;
   return {score,grade:gradeFromScore(score)};
 }
-function monthConductInfo(sid,ym){
-  const weeks=allAcademicWeeks().filter(w=>isoDate(w.start).slice(0,7)===ym);
+function monthConductInfo(sid,ym,fromWeek=1,toWeek=40){
+  const weeks=allAcademicWeeks().filter(w=>w.number>=fromWeek&&w.number<=toWeek&&isoDate(w.start).slice(0,7)===ym);
   const weekly=weeks.map(w=>({number:w.number,...weeklyConductInfo(sid,w.number)}));
   const score=weekly.length?weekly.reduce((a,x)=>a+x.score,0)/weekly.length:getConductRules().base;
   const grade=weekly.length?aggregateConductGrade(weekly.map(x=>x.grade)):'Chưa đạt';
@@ -2627,7 +2963,7 @@ function monthConductInfo(sid,ym){
 }
 function semesterConductInfo(sid,startWeek,endWeek){
   const months=[...new Set(allAcademicWeeks().filter(w=>w.number>=startWeek&&w.number<=endWeek).map(w=>isoDate(w.start).slice(0,7)))];
-  const monthly=months.map(ym=>({ym,...monthConductInfo(sid,ym)}));
+  const monthly=months.map(ym=>({ym,...monthConductInfo(sid,ym,startWeek,endWeek)}));
   const score=monthly.length?monthly.reduce((a,x)=>a+x.score,0)/monthly.length:getConductRules().base;
   const grade=monthly.length?aggregateConductGrade(monthly.map(x=>x.grade)):'Chưa đạt';
   return {score,grade,monthly};
@@ -2707,6 +3043,201 @@ function renderCompetition(){
 }
 function toggleCompetitionPicker(){document.getElementById('competitionPickerMenu')?.classList.toggle('hidden')}
 document.addEventListener('click',function(e){const picker=e.target.closest('.competition-period-picker');if(!picker)document.getElementById('competitionPickerMenu')?.classList.add('hidden')});
+function gradeBadgeClass(g){
+ return g==='Tốt'?'b-green':g==='Khá'?'b-blue':g==='Đạt'?'b-yellow':'b-red';
+}
+function gradeShortCode(g){
+ return g==='Tốt'?'T':g==='Khá'?'K':g==='Đạt'?'Đ':'CĐ';
+}
+function summarizeMonthGradesText(gradesList){
+ const c={'Tốt':0,'Khá':0,'Đạt':0,'Chưa đạt':0};
+ (gradesList||[]).forEach(g=>{if(c[g]!==undefined)c[g]++;});
+ const parts=[];
+ if(c['Tốt'])parts.push(`${c['Tốt']} Tốt`);
+ if(c['Khá'])parts.push(`${c['Khá']} Khá`);
+ if(c['Đạt'])parts.push(`${c['Đạt']} Đạt`);
+ if(c['Chưa đạt'])parts.push(`${c['Chưa đạt']} CĐ`);
+ return {text:parts.join(' · ')||'—',counts:c};
+}
+function buildSemesterMonthlyData(periodType){
+ const p=(periodType==='hki'||periodType==='hkii'||periodType==='year')?periodType:(defaultConductWeekNumber()>=20?'hkii':'hki');
+ const students=visibleStudents().slice();
+ const clsName=state.settings?.className||currentClass?.class_name||'12A8';
+ const yr=state.settings?.year||currentClass?.year||'2026-2027';
+ const teacher=state.settings?.teacher||currentUser?.name||'';
+
+ let monthDefs=[];
+ if(p==='hki'){
+   const yms=[...new Set(allAcademicWeeks().filter(w=>w.number>=1&&w.number<=19).map(w=>isoDate(w.start).slice(0,7)))];
+   monthDefs=yms.map(ym=>{const [y,m]=ym.split('-');return {key:ym,ym,fromWeek:1,toWeek:19,shortLabel:`Tháng ${m}`,fullLabel:`Tháng ${m}/${y}`};});
+ }else if(p==='hkii'){
+   const yms=[...new Set(allAcademicWeeks().filter(w=>w.number>=20&&w.number<=35).map(w=>isoDate(w.start).slice(0,7)))];
+   monthDefs=yms.map(ym=>{const [y,m]=ym.split('-');return {key:ym,ym,fromWeek:20,toWeek:35,shortLabel:`Tháng ${m}`,fullLabel:`Tháng ${m}/${y}`};});
+ }else{
+   // Cả năm: hiển thị toàn bộ các tháng từ đầu năm đến cuối năm (Tuần 1–35)
+   const yms=[...new Set(allAcademicWeeks().filter(w=>w.number>=1&&w.number<=35).map(w=>isoDate(w.start).slice(0,7)))];
+   monthDefs=yms.map(ym=>{const [y,m]=ym.split('-');return {key:ym,ym,fromWeek:1,toWeek:35,shortLabel:`T${m}/${y.slice(2)}`,fullLabel:`Tháng ${m}/${y}`};});
+ }
+
+ const periodTitle=p==='hki'?'HỌC KỲ I (Tuần 01–19)':p==='hkii'?'HỌC KỲ II (Tuần 20–35)':'CẢ NĂM HỌC (Tuần 01–35)';
+ const shortSummaryLabel=p==='hki'?'HK I':p==='hkii'?'HK II':'Cả năm';
+
+ const rows=students.map((s,idx)=>{
+   const monthsData=monthDefs.map(md=>{
+     const info=monthConductInfo(s.id,md.ym,md.fromWeek,md.toWeek);
+     return {key:md.key,ym:md.ym,shortLabel:md.shortLabel,fullLabel:md.fullLabel,score:info.score,grade:info.grade,weeksCount:info.weekly.length};
+   });
+   let finalScore=100, finalGrade='Tốt', hkiInfo=null, hkiiInfo=null;
+   if(p==='hki'){
+     const sem=semesterConductInfo(s.id,1,19);
+     finalScore=sem.score; finalGrade=sem.grade;
+   }else if(p==='hkii'){
+     const sem=semesterConductInfo(s.id,20,35);
+     finalScore=sem.score; finalGrade=sem.grade;
+   }else{
+     hkiInfo=semesterConductInfo(s.id,1,19);
+     hkiiInfo=semesterConductInfo(s.id,20,35);
+     finalScore=(hkiInfo.score+hkiiInfo.score)/2;
+     finalGrade=aggregateConductGrade([hkiInfo.grade,hkiiInfo.grade]);
+   }
+   const monthSummary=summarizeMonthGradesText(monthsData.map(m=>m.grade));
+   return {
+     stt:idx+1,
+     student:s,
+     months:monthsData,
+     monthSummary,
+     hkiInfo,
+     hkiiInfo,
+     finalScore,
+     finalGrade
+   };
+ });
+
+ const monthTotals=monthDefs.map((md,mIdx)=>{
+   const dist={'Tốt':0,'Khá':0,'Đạt':0,'Chưa đạt':0};
+   let sum=0;
+   rows.forEach(r=>{
+     const cell=r.months[mIdx];
+     if(cell){sum+=cell.score;if(dist[cell.grade]!==undefined)dist[cell.grade]++;}
+   });
+   return {shortLabel:md.shortLabel,fullLabel:md.fullLabel,dist,avg:rows.length?sum/rows.length:100};
+ });
+
+ const finalDist={'Tốt':0,'Khá':0,'Đạt':0,'Chưa đạt':0};
+ let finalSum=0;
+ rows.forEach(r=>{finalSum+=r.finalScore;if(finalDist[r.finalGrade]!==undefined)finalDist[r.finalGrade]++;});
+
+ return {
+   period:p,
+   periodTitle,
+   shortSummaryLabel,
+   className:clsName,
+   year:yr,
+   teacher,
+   monthDefs,
+   rows,
+   monthTotals,
+   finalDist,
+   finalAvg:rows.length?finalSum/rows.length:100
+ };
+}
+
+function quickSelectSemesterReport(sem,scrollToCard=true){
+ populateReportSelectors();
+ const pEl=document.getElementById('reportPeriod');
+ if(pEl){
+   pEl.value=sem;
+   updateReportPeriodUI();
+   renderReports();
+   if(scrollToCard){
+     setTimeout(()=>{document.getElementById('semesterMonthlyReportCard')?.scrollIntoView({behavior:'smooth',block:'start'});},80);
+   }
+ }
+}
+
+function renderSemesterMonthlyCard(sel){
+ const card=document.getElementById('semesterMonthlyReportCard');
+ const b1=document.getElementById('btnQuickSemHKI'),b2=document.getElementById('btnQuickSemHKII'),b3=document.getElementById('btnQuickSemYear');
+ if(b1)b1.classList.toggle('active-sem-pill',sel.period==='hki');
+ if(b2)b2.classList.toggle('active-sem-pill',sel.period==='hkii');
+ if(b3)b3.classList.toggle('active-sem-pill',sel.period==='year');
+ if(!card)return;
+
+ if(!['hki','hkii','year'].includes(sel.period)){
+   card.classList.add('hidden');
+   return;
+ }
+ card.classList.remove('hidden');
+ const data=buildSemesterMonthlyData(sel.period);
+ const titleEl=document.getElementById('semesterMonthlyTitle');
+ const subEl=document.getElementById('semesterMonthlySub');
+ const headEl=document.getElementById('semesterMonthlyHead');
+ const bodyEl=document.getElementById('semesterMonthlyBody');
+ const footEl=document.getElementById('semesterMonthlyFoot');
+ if(titleEl)titleEl.textContent=`📋 Bảng tổng hợp rèn luyện các tháng — ${data.periodTitle}`;
+ if(subEl)subEl.textContent=`Lớp ${data.className} · Năm học ${data.year} · Rà soát điểm TB và xếp loại từng tháng của mỗi học sinh trong cùng một bảng.`;
+
+ const dNow=new Date();
+ const signDateEl=document.getElementById('semesterSignDate');
+ const signTeacherEl=document.getElementById('semesterSignTeacher');
+ if(signDateEl)signDateEl.textContent=`Ngày ${String(dNow.getDate()).padStart(2,'0')} tháng ${String(dNow.getMonth()+1).padStart(2,'0')} năm ${dNow.getFullYear()}`;
+ if(signTeacherEl)signTeacherEl.textContent=data.teacher||'';
+
+ const isYear=data.period==='year';
+ const headCols=[
+   '<th>STT</th>',
+   '<th>Mã HS</th>',
+   '<th style="text-align:left">Họ và tên</th>',
+   '<th>Tổ</th>',
+   ...data.monthDefs.map(m=>`<th title="${esc(m.fullLabel)}">${esc(m.shortLabel)}</th>`),
+   ...(isYear?['<th>HK I</th>','<th>HK II</th>']:['<th>Tổng hợp tháng</th>']),
+   `<th>Điểm TB ${esc(data.shortSummaryLabel)}</th>`,
+   `<th>Xếp loại ${esc(data.shortSummaryLabel)}</th>`
+ ];
+ if(headEl)headEl.innerHTML=`<tr>${headCols.join('')}</tr>`;
+
+ const totalColCount=headCols.length;
+ if(!data.rows.length){
+   if(bodyEl)bodyEl.innerHTML=`<tr><td colspan="${totalColCount}" class="empty">Chưa có học sinh trong lớp.</td></tr>`;
+   if(footEl)footEl.innerHTML='';
+   return;
+ }
+
+ const histMode=isYear?'year':'semester';
+ const histDetail=isYear?'year':data.period;
+
+ if(bodyEl){
+   bodyEl.innerHTML=data.rows.map(r=>{
+     const mCells=r.months.map(m=>`<td class="sm-month-cell" onclick="openCompetitionHistory('${esc(r.student.id)}','month','${esc(m.ym)}')" title="Xem biến động ${esc(m.fullLabel)} của ${esc(r.student.name)}"><div class="sm-score">${m.score.toFixed(1)}</div><span class="badge ${gradeBadgeClass(m.grade)}">${m.grade}</span></td>`).join('');
+     const midCells=isYear
+       ?`<td class="sm-month-cell"><div class="sm-score">${r.hkiInfo.score.toFixed(1)}</div><span class="badge ${gradeBadgeClass(r.hkiInfo.grade)}">${r.hkiInfo.grade}</span></td><td class="sm-month-cell"><div class="sm-score">${r.hkiiInfo.score.toFixed(1)}</div><span class="badge ${gradeBadgeClass(r.hkiiInfo.grade)}">${r.hkiiInfo.grade}</span></td>`
+       :`<td class="sm-summary-text">${esc(r.monthSummary.text)}</td>`;
+     return `<tr>
+       <td>${r.stt}</td>
+       <td><b>${esc(r.student.code||'')}</b></td>
+       <td style="text-align:left"><b>${esc(r.student.name||'')}</b></td>
+       <td>${esc(r.student.group||'')}</td>
+       ${mCells}
+       ${midCells}
+       <td><button type="button" class="btn secondary small score-link" onclick="openCompetitionHistory('${esc(r.student.id)}','${histMode}','${histDetail}')" title="Xem chi tiết biến động điểm cả kỳ">${r.finalScore.toFixed(1)}</button></td>
+       <td><span class="badge ${gradeBadgeClass(r.finalGrade)}">${r.finalGrade}</span></td>
+     </tr>`;
+   }).join('');
+ }
+
+ if(footEl){
+   const mFoot=data.monthTotals.map(mt=>`<td><div style="font-weight:800">${mt.avg.toFixed(1)}</div><div class="mini">${mt.dist['Tốt']}T · ${mt.dist['Khá']}K · ${mt.dist['Đạt']}Đ · ${mt.dist['Chưa đạt']}CĐ</div></td>`).join('');
+   const midFoot=isYear?'<td colspan="2" class="mini">Tổng hợp 2 kỳ</td>':`<td class="mini">Sĩ số: ${data.rows.length} HS</td>`;
+   footEl.innerHTML=`<tr class="sm-foot-row">
+     <td colspan="4" style="text-align:left;font-weight:800">📊 Tổng hợp toàn lớp</td>
+     ${mFoot}
+     ${midFoot}
+     <td style="font-weight:800">${data.finalAvg.toFixed(1)}</td>
+     <td><div class="mini" style="font-weight:700">Tốt: ${data.finalDist['Tốt']} · Khá: ${data.finalDist['Khá']}<br>Đạt: ${data.finalDist['Đạt']} · CĐ: ${data.finalDist['Chưa đạt']}</div></td>
+   </tr>`;
+ }
+}
+
 function renderReports(){
  const sel=getReportSelection(),a=visibleStudents(),range=sel.range||periodRange('week',academicWeekNumber(today()));if(!range)return;
  const results=a.map(s=>({s,att:attendanceCountsInRange(s.id,range),conduct:conductResultForPeriod(s.id,sel.period,sel.detail)}));
@@ -2715,7 +3246,9 @@ function renderReports(){
  const totalConduct=results.reduce((sum,x)=>sum+x.conduct.score,0);const avgConduct=results.length?totalConduct/results.length:100;
  document.getElementById('reportPrintTitle').textContent=`BÁO CÁO TỔNG HỢP — ${sel.range.label} — Lớp ${state.settings?.className||'12A8'} — Năm học ${state.settings?.year||'2026-2027'}`;
  document.getElementById('reportCards').innerHTML=[['Sĩ số',a.length],['Có mặt',c.present],['Đi muộn',c.late],['Nghỉ phép',c.excused],['Nghỉ KP',c.absent],['TB Hạnh kiểm',avgConduct.toFixed(1)],['Tốt',grades['Tốt']],['Khá',grades['Khá']],['Đạt',grades['Đạt']],['Chưa đạt',grades['Chưa đạt']]].map(x=>`<div class="card stat"><div class="label">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
+ renderSemesterMonthlyCard(sel);
  document.getElementById('reportBody').innerHTML=a.map((s,i)=>{const z=results.find(x=>x.s.id===s.id);return `<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td>${z.att.present}</td><td>${z.att.excused}</td><td>${z.att.absent}</td><td>${z.att.late}</td><td>${z.conduct.score.toFixed(1)}</td><td><span class="badge ${z.conduct.grade==='Tốt'?'b-green':z.conduct.grade==='Khá'?'b-blue':z.conduct.grade==='Đạt'?'b-yellow':'b-red'}">${z.conduct.grade}</span></td></tr>`}).join('');
+ try{decorateResponsiveStudentTables(document.getElementById('reportGeneralCard'))}catch(e){}
 }
 function attendanceCountsInRange(sid,range){
  const o={present:0,late:0,excused:0,absent:0},start=dateObj(range?.start),end=dateObj(range?.end),latest=dateObj(today());
@@ -2723,7 +3256,26 @@ function attendanceCountsInRange(sid,range){
  for(let d=new Date(start);d<=last;d.setDate(d.getDate()+1)){const date=isoDate(d);['sang','chieu'].forEach(session=>{if(!isClassSessionScheduled(date,session))return;const status=attendanceStatusFor(sid,date,session);if(Object.prototype.hasOwnProperty.call(o,status))o[status]++;});}
  return o;
 }
-function printSelectedReport(){renderReports();setTimeout(()=>window.print(),50)}
+function printSelectedReport(){
+ document.body.classList.remove('print-monthly-conduct-only');
+ renderReports();
+ setTimeout(()=>window.print(),60);
+}
+function printSemesterMonthlyConductOnly(){
+ const sel=getReportSelection();
+ if(!['hki','hkii','year'].includes(sel.period)){
+   quickSelectSemesterReport(defaultConductWeekNumber()>=20?'hkii':'hki',false);
+ }else{
+   renderReports();
+ }
+ const curSel=getReportSelection();
+ const data=buildSemesterMonthlyData(curSel.period);
+ document.getElementById('reportPrintTitle').textContent=`BẢNG TỔNG HỢP RÈN LUYỆN CÁC THÁNG — ${data.periodTitle} — Lớp ${data.className} — Năm học ${data.year}`;
+ document.body.classList.add('print-monthly-conduct-only');
+ const cleanup=()=>{document.body.classList.remove('print-monthly-conduct-only');renderReports();window.removeEventListener('afterprint',cleanup);};
+ window.addEventListener('afterprint',cleanup);
+ setTimeout(()=>{window.print();setTimeout(cleanup,1500);},80);
+}
 async function renderUsers(){
  const el=document.getElementById('usersBody');if(!el)return;
  try{
@@ -5107,10 +5659,184 @@ async function loadGuestDashboard(){
   window.requestBrowserNotification=async function(){if(!('Notification' in window)){alert('Trình duyệt không hỗ trợ thông báo.');return}const p=await Notification.requestPermission();document.getElementById('pwaStatus')?.replaceChildren();alert(p==='granted'?'✅ Đã cho phép thông báo.':'⚠️ Chưa cấp quyền thông báo.');};
   window.renderActivityCalendar=function(){const el=document.getElementById('activityCalendar'),date=document.getElementById('activityDate')?.value||today();if(!el)return;const rows=(state.activity||[]).filter(x=>x.date===date);el.innerHTML=rows.length?rows.slice().reverse().map(x=>`<div class="calendar-item"><b>${esc(x.text)}</b><span>${esc(x.time||'')} · ${esc(x.actor||'')}</span></div>`).join(''):'<div class="empty">Không có hoạt động trong ngày này.</div>';};
   window.importDigitalBackup=function(ev){const f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(reader.result);if(!obj||typeof obj!=='object'||!Array.isArray(obj.students))throw new Error('File sao lưu không hợp lệ.');if(!confirm('Khôi phục sẽ thay thế dữ liệu lớp hiện tại. Tiếp tục?'))return;sanitizeStudentsPrivacy(obj);state=obj;state.auditLog=Array.isArray(state.auditLog)?state.auditLog:[];state.activity=Array.isArray(state.activity)?state.activity:[];saveData();pushCloud();log('Khôi phục dữ liệu từ bản sao lưu');renderAll();renderDigitalModule();document.getElementById('backupStatus').textContent='✅ Đã khôi phục dữ liệu.';}catch(e){document.getElementById('backupStatus').textContent='❌ '+e.message}};reader.readAsText(f);ev.target.value='';};
-  function reportRows(){const sel=getReportSelection();const range=sel.range;const a=visibleStudents();return a.map(s=>{const att=attendanceCountsInRange(s.id,range||{start:'0000-01-01',end:'9999-12-31'});const score=range?scoreForStudent(s.id,range):getConductRules().base;return [s.code,s.name,s.group,att.present||0,att.excused||0,att.absent||0,att.late||0,Number(score).toFixed(1),gradeFromScore(score)]})}
-  window.exportCurrentReportExcel=function(){const rows=[['Mã HS','Họ tên','Tổ','Có mặt','Nghỉ phép','Nghỉ KP','Đi muộn','Điểm RL','Hạnh kiểm'],...reportRows()];const ws=XLSX.utils.aoa_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'BaoCao');XLSX.writeFile(wb,'BaoCao_ClassManager_'+today()+'.xlsx');log('Xuất báo cáo Excel');};
-  window.exportCurrentReportWord=function(){const title=document.getElementById('reportPrintTitle')?.textContent||'Báo cáo ClassManager Pro';const rows=reportRows();const html=`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title></head><body><h1>${title}</h1><table border="1" cellspacing="0" cellpadding="6"><tr><th>Mã HS</th><th>Họ tên</th><th>Tổ</th><th>Có mặt</th><th>Nghỉ phép</th><th>Nghỉ KP</th><th>Đi muộn</th><th>Điểm RL</th><th>Hạnh kiểm</th></tr>${rows.map(r=>'<tr>'+r.map(v=>`<td>${esc(String(v))}</td>`).join('')+'</tr>').join('')}</table>
-</body></html>`;downloadBlob(html,'BaoCao_ClassManager_'+today()+'.doc','application/msword');log('Xuất báo cáo Word');};
+  function reportRows(){
+    const sel=getReportSelection();const range=sel.range;const a=visibleStudents();
+    return a.map((s,i)=>{
+      const att=attendanceCountsInRange(s.id,range||{start:'0000-01-01',end:'9999-12-31'});
+      const cond=conductResultForPeriod(s.id,sel.period,sel.detail);
+      return [i+1,s.code||'',s.name||'',s.group||'',att.present||0,att.excused||0,att.absent||0,att.late||0,Number(cond.score||0).toFixed(1),cond.grade||''];
+    });
+  }
+
+  function buildSemesterMonthlyExcelSheet(periodType){
+    const data=buildSemesterMonthlyData(periodType);
+    const isYear=data.period==='year';
+    const aoa=[];
+    aoa.push([`BẢNG TỔNG HỢP KẾT QUẢ RÈN LUYỆN CÁC THÁNG — ${data.periodTitle}`]);
+    aoa.push([`Lớp: ${data.className} · Năm học: ${data.year} · GVCN: ${data.teacher||''} · Sĩ số: ${data.rows.length} học sinh`]);
+    aoa.push([]);
+
+    // Dòng tiêu đề gộp 2 tầng chuẩn biểu mẫu nhà trường: mỗi tháng có 2 cột [Điểm TB, Xếp loại]
+    const h1=['STT','Mã HS','Họ và tên','Tổ'];
+    const h2=['','','',''];
+    const merges=[];
+    let colIdx=4;
+    data.monthDefs.forEach(m=>{
+      h1.push(m.fullLabel,'');
+      h2.push('Điểm TB','Xếp loại');
+      merges.push({s:{r:3,c:colIdx},e:{r:3,c:colIdx+1}});
+      colIdx+=2;
+    });
+    if(isYear){
+      h1.push('Học kỳ I','','Học kỳ II','','Tổng kết Cả năm','');
+      h2.push('Điểm TB','Xếp loại','Điểm TB','Xếp loại','Điểm TB','Xếp loại');
+      merges.push({s:{r:3,c:colIdx},e:{r:3,c:colIdx+1}});
+      merges.push({s:{r:3,c:colIdx+2},e:{r:3,c:colIdx+3}});
+      merges.push({s:{r:3,c:colIdx+4},e:{r:3,c:colIdx+5}});
+      colIdx+=6;
+    }else{
+      h1.push(`Tổng hợp ${data.shortSummaryLabel}`,'','');
+      h2.push('Thống kê các tháng',`Điểm TB ${data.shortSummaryLabel}`,`Xếp loại ${data.shortSummaryLabel}`);
+      merges.push({s:{r:3,c:colIdx},e:{r:3,c:colIdx+2}});
+      colIdx+=3;
+    }
+    const totalCols=colIdx;
+    merges.push({s:{r:0,c:0},e:{r:0,c:totalCols-1}});
+    merges.push({s:{r:1,c:0},e:{r:1,c:totalCols-1}});
+    // Gộp dọc 4 cột đầu của header
+    [0,1,2,3].forEach(c=>merges.push({s:{r:3,c},e:{r:4,c}}));
+
+    aoa.push(h1);
+    aoa.push(h2);
+
+    data.rows.forEach(r=>{
+      const line=[r.stt,r.student.code||'',r.student.name||'',r.student.group||''];
+      r.months.forEach(m=>{
+        line.push(Number(m.score.toFixed(1)),m.grade);
+      });
+      if(isYear){
+        line.push(Number(r.hkiInfo.score.toFixed(1)),r.hkiInfo.grade,Number(r.hkiiInfo.score.toFixed(1)),r.hkiiInfo.grade,Number(r.finalScore.toFixed(1)),r.finalGrade);
+      }else{
+        line.push(r.monthSummary.text,Number(r.finalScore.toFixed(1)),r.finalGrade);
+      }
+      aoa.push(line);
+    });
+
+    // Dòng tổng kết toàn lớp ở cuối bảng
+    const sumRow=['','TỔNG HỢP LỚP','',''];
+    data.monthTotals.forEach(mt=>{
+      sumRow.push(Number(mt.avg.toFixed(1)),`${mt.dist['Tốt']}T-${mt.dist['Khá']}K-${mt.dist['Đạt']}Đ-${mt.dist['Chưa đạt']}CĐ`);
+    });
+    if(isYear){
+      sumRow.push('','','','',Number(data.finalAvg.toFixed(1)),`Tốt:${data.finalDist['Tốt']} Khá:${data.finalDist['Khá']} Đạt:${data.finalDist['Đạt']} CĐ:${data.finalDist['Chưa đạt']}`);
+    }else{
+      sumRow.push(`Sĩ số: ${data.rows.length}`,Number(data.finalAvg.toFixed(1)),`Tốt:${data.finalDist['Tốt']} Khá:${data.finalDist['Khá']} Đạt:${data.finalDist['Đạt']} CĐ:${data.finalDist['Chưa đạt']}`);
+    }
+    aoa.push([]);
+    aoa.push(sumRow);
+
+    const ws=XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges']=merges;
+    const cols=[{wch:6},{wch:13},{wch:26},{wch:7}];
+    data.monthDefs.forEach(()=>cols.push({wch:9},{wch:11}));
+    if(isYear){cols.push({wch:9},{wch:11},{wch:9},{wch:11},{wch:10},{wch:14});}
+    else{cols.push({wch:20},{wch:12},{wch:14});}
+    ws['!cols']=cols;
+    return {ws,data};
+  }
+
+  function buildSemesterMonthlyWordTableHtml(periodType){
+    const data=buildSemesterMonthlyData(periodType);
+    const isYear=data.period==='year';
+    let h=`<h2 style="text-align:center;margin:8px 0 4px">BẢNG TỔNG HỢP KẾT QUẢ RÈN LUYỆN CÁC THÁNG — ${esc(data.periodTitle)}</h2>`;
+    h+=`<p style="text-align:center;margin:0 0 12px"><b>Lớp: ${esc(data.className)}</b> · Năm học: ${esc(data.year)} · GVCN: ${esc(data.teacher||'')} · Sĩ số: ${data.rows.length} học sinh</p>`;
+    h+=`<table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-family:'Times New Roman',serif;font-size:11pt">`;
+    h+=`<tr style="background:#eef2ff;font-weight:bold;text-align:center"><th rowspan="2">STT</th><th rowspan="2">Mã HS</th><th rowspan="2">Họ và tên</th><th rowspan="2">Tổ</th>`;
+    data.monthDefs.forEach(m=>{h+=`<th colspan="2">${esc(m.fullLabel)}</th>`;});
+    if(isYear){
+      h+=`<th colspan="2">Học kỳ I</th><th colspan="2">Học kỳ II</th><th colspan="2">Cả năm</th></tr>`;
+    }else{
+      h+=`<th rowspan="2">Thống kê tháng</th><th rowspan="2">Điểm TB ${esc(data.shortSummaryLabel)}</th><th rowspan="2">Xếp loại ${esc(data.shortSummaryLabel)}</th></tr>`;
+    }
+    h+=`<tr style="background:#f8fafc;font-weight:bold;text-align:center">`;
+    data.monthDefs.forEach(()=>{h+=`<th>Điểm</th><th>XL</th>`;});
+    if(isYear){h+=`<th>Điểm</th><th>XL</th><th>Điểm</th><th>XL</th><th>Điểm</th><th>XL</th>`;}
+    h+=`</tr>`;
+    data.rows.forEach(r=>{
+      h+=`<tr><td style="text-align:center">${r.stt}</td><td style="text-align:center">${esc(r.student.code||'')}</td><td>${esc(r.student.name||'')}</td><td style="text-align:center">${esc(r.student.group||'')}</td>`;
+      r.months.forEach(m=>{h+=`<td style="text-align:center">${m.score.toFixed(1)}</td><td style="text-align:center">${esc(m.grade)}</td>`;});
+      if(isYear){
+        h+=`<td style="text-align:center">${r.hkiInfo.score.toFixed(1)}</td><td style="text-align:center">${esc(r.hkiInfo.grade)}</td><td style="text-align:center">${r.hkiiInfo.score.toFixed(1)}</td><td style="text-align:center">${esc(r.hkiiInfo.grade)}</td><td style="text-align:center;font-weight:bold">${r.finalScore.toFixed(1)}</td><td style="text-align:center;font-weight:bold">${esc(r.finalGrade)}</td>`;
+      }else{
+        h+=`<td style="text-align:center">${esc(r.monthSummary.text)}</td><td style="text-align:center;font-weight:bold">${r.finalScore.toFixed(1)}</td><td style="text-align:center;font-weight:bold">${esc(r.finalGrade)}</td>`;
+      }
+      h+=`</tr>`;
+    });
+    h+=`<tr style="background:#f1f5f9;font-weight:bold"><td colspan="4" style="text-align:center">Tổng hợp toàn lớp</td>`;
+    data.monthTotals.forEach(mt=>{
+      h+=`<td style="text-align:center">${mt.avg.toFixed(1)}</td><td style="text-align:center;font-size:9.5pt">${mt.dist['Tốt']}T-${mt.dist['Khá']}K-${mt.dist['Đạt']}Đ-${mt.dist['Chưa đạt']}CĐ</td>`;
+    });
+    if(isYear){
+      h+=`<td colspan="4"></td><td style="text-align:center">${data.finalAvg.toFixed(1)}</td><td style="text-align:center;font-size:9.5pt">T:${data.finalDist['Tốt']} K:${data.finalDist['Khá']} Đ:${data.finalDist['Đạt']} CĐ:${data.finalDist['Chưa đạt']}</td>`;
+    }else{
+      h+=`<td style="text-align:center">Sĩ số: ${data.rows.length}</td><td style="text-align:center">${data.finalAvg.toFixed(1)}</td><td style="text-align:center;font-size:9.5pt">T:${data.finalDist['Tốt']} K:${data.finalDist['Khá']} Đ:${data.finalDist['Đạt']} CĐ:${data.finalDist['Chưa đạt']}</td>`;
+    }
+    h+=`</tr></table>`;
+    return {html:h,data};
+  }
+
+  window.exportSemesterMonthlyConductExcel=function(periodOverride){
+    if(!window.XLSX){alert('Thư viện Excel chưa tải được. Hãy kiểm tra Internet và tải lại trang.');return;}
+    const sel=getReportSelection();
+    const p=periodOverride||(['hki','hkii','year'].includes(sel.period)?sel.period:(defaultConductWeekNumber()>=20?'hkii':'hki'));
+    const {ws,data}=buildSemesterMonthlyExcelSheet(p);
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'RenLuyen_CacThang');
+    const tag=p==='hki'?'HK1':p==='hkii'?'HK2':'CaNam';
+    XLSX.writeFile(wb,`TongHop_RenLuyen_CacThang_${tag}_${data.className}_${today()}.xlsx`);
+    log(`Xuất Excel bảng tổng hợp rèn luyện các tháng (${tag})`);
+  };
+
+  window.exportSemesterMonthlyConductWord=function(periodOverride){
+    const sel=getReportSelection();
+    const p=periodOverride||(['hki','hkii','year'].includes(sel.period)?sel.period:(defaultConductWeekNumber()>=20?'hkii':'hki'));
+    const {html:tableHtml,data}=buildSemesterMonthlyWordTableHtml(p);
+    const dNow=new Date();
+    const docHtml=`<!doctype html><html><head><meta charset="utf-8"><title>Tổng hợp rèn luyện các tháng</title><style>@page Section1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:1.5cm 1.2cm}div.Section1{page:Section1}</style></head><body><div class="Section1">${tableHtml}<table style="width:100%;margin-top:20px;border:0;font-family:'Times New Roman',serif;font-size:12pt"><tr><td style="width:60%"></td><td style="text-align:center"><i>Ngày ${String(dNow.getDate()).padStart(2,'0')} tháng ${String(dNow.getMonth()+1).padStart(2,'0')} năm ${dNow.getFullYear()}</i><br><b>GIÁO VIÊN CHỦ NHIỆM</b><br><br><br><br><b>${esc(data.teacher||'')}</b></td></tr></table></div></body></html>`;
+    const tag=p==='hki'?'HK1':p==='hkii'?'HK2':'CaNam';
+    downloadBlob(docHtml,`TongHop_RenLuyen_CacThang_${tag}_${data.className}_${today()}.doc`,'application/msword');
+    log(`Xuất Word bảng tổng hợp rèn luyện các tháng (${tag})`);
+  };
+
+  window.exportCurrentReportExcel=function(){
+    if(!window.XLSX){alert('Thư viện Excel chưa tải được. Hãy kiểm tra Internet và tải lại trang.');return;}
+    const sel=getReportSelection();
+    const wb=XLSX.utils.book_new();
+    const cls=state.settings?.className||'12A8';
+    // Nếu đang xem Học kỳ 1, Học kỳ 2 hoặc Cả năm: đưa Bảng tổng hợp các tháng vào ngay Sheet đầu tiên!
+    if(['hki','hkii','year'].includes(sel.period)){
+      const {ws:wsMonthly}=buildSemesterMonthlyExcelSheet(sel.period);
+      XLSX.utils.book_append_sheet(wb,wsMonthly,'RenLuyen_TheoThang');
+    }
+    const rows=[['STT','Mã HS','Họ và tên','Tổ','Có mặt','Nghỉ phép','Nghỉ KP','Đi muộn','Điểm RL','Hạnh kiểm'],...reportRows()];
+    const wsGen=XLSX.utils.aoa_to_sheet(rows);
+    wsGen['!cols']=[{wch:6},{wch:13},{wch:26},{wch:7},{wch:10},{wch:11},{wch:10},{wch:10},{wch:10},{wch:13}];
+    XLSX.utils.book_append_sheet(wb,wsGen,'TongHop_ChuyenCan_RL');
+    const tag=sel.period==='hki'?'HK1':sel.period==='hkii'?'HK2':sel.period==='year'?'CaNam':sel.period;
+    XLSX.writeFile(wb,`BaoCao_${tag}_${cls}_${today()}.xlsx`);
+    log('Xuất báo cáo Excel');
+  };
+
+  window.exportCurrentReportWord=function(){
+    const sel=getReportSelection();
+    const title=document.getElementById('reportPrintTitle')?.textContent||'Báo cáo ClassManager Pro';
+    const rows=reportRows();
+    const isSem=['hki','hkii','year'].includes(sel.period);
+    const monthlyBlock=isSem?buildSemesterMonthlyWordTableHtml(sel.period).html+'<br><hr><br>':'';
+    const html=`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${isSem?'@page Section1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:1.5cm 1.2cm}div.Section1{page:Section1}':''}</style></head><body><div class="${isSem?'Section1':''}">${monthlyBlock}<h2 style="text-align:center">${esc(title)}</h2><table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-family:'Times New Roman',serif;font-size:11pt"><tr style="background:#f1f5f9"><th>STT</th><th>Mã HS</th><th>Họ và tên</th><th>Tổ</th><th>Có mặt</th><th>Nghỉ phép</th><th>Nghỉ KP</th><th>Đi muộn</th><th>Điểm RL</th><th>Hạnh kiểm</th></tr>${rows.map(r=>'<tr>'+r.map((v,i)=>`<td style="text-align:${i===2?'left':'center'}">${esc(String(v))}</td>`).join('')+'</tr>').join('')}</table></div></body></html>`;
+    downloadBlob(html,'BaoCao_'+(state.settings?.className||'Lop')+'_'+today()+'.doc','application/msword');
+    log('Xuất báo cáo Word');
+  };
   window.exportCurrentReportPDF=function(){renderReports();setTimeout(()=>{window.print();log('In/xuất báo cáo PDF');},100)};
   let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;window.__cmDeferredPwaPrompt=e;const st=document.getElementById('pwaStatus');if(st)st.textContent='Ứng dụng độc lập (PWA) đã sẵn sàng cài đặt lên màn hình chính.'});
   function initPWA(){const st=document.getElementById('pwaStatus');if(location.protocol==='file:'){if(st)st.textContent='PWA cần chạy trên HTTPS hoặc localhost.';return}if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>{if(st)st.textContent='Ứng dụng độc lập (PWA) đã sẵn sàng cài đặt.'}).catch(()=>{if(st)st.textContent='Đã có manifest chuẩn; đang khởi tạo chế độ ứng dụng độc lập.'});}}
@@ -6352,7 +7078,7 @@ try{const _sp=window.showPage;if(typeof _sp==='function')window.showPage=functio
   .content,.guest-wrap{padding:12px!important}.page-head{align-items:flex-start;flex-direction:column;gap:10px}.page-head .actions,.actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.page-head .actions .btn,.actions .btn{width:100%;min-width:0;padding-left:9px;padding-right:9px}
   .grid.cards,.grid.two,.competition-grid,.alert-board{grid-template-columns:1fr!important}.cards .card,.two .card{min-width:0}.toolbar{display:grid;grid-template-columns:1fr!important;gap:8px}.toolbar>*{width:100%!important;min-width:0!important}
   .table-wrap{overflow:hidden!important}.table,.guest-table{min-width:0!important;width:100%!important;max-width:100%!important;table-layout:fixed!important}.table th,.table td,.guest-table th,.guest-table td{min-width:0!important;overflow-wrap:anywhere;word-break:break-word}
-  #page-students .table-wrap>.table,#page-attendance .table-wrap>.table,#page-conduct .table-wrap>.table:not(.guide-table),#page-competition .table-wrap>.table,#page-reports .table-wrap>.table,#page-profile .table-wrap>.table,.guest-student-conduct .table-wrap>.table{display:block!important;min-width:0!important}
+  #page-students .table-wrap>.table,#page-attendance .table-wrap>.table,#page-conduct .table-wrap>.table:not(.guide-table),#page-competition .table-wrap>.table,#page-reports .table-wrap>.table:not(.semester-monthly-table),#page-profile .table-wrap>.table,.guest-student-conduct .table-wrap>.table{display:block!important;min-width:0!important}
   .guest-period-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}.guest-period-tabs .btn{min-width:0!important;padding-left:7px;padding-right:7px}.guest-period-submenu{left:0;right:0;width:auto;min-width:0}.guest-student-picker-list{grid-template-columns:1fr;max-height:280px}.guest-selected-student .guest-table th,.guest-selected-student .guest-table td{font-size:12px;padding:8px 5px!important}
   .today-attendance-grid{grid-template-columns:1fr!important}.today-attendance-item{min-width:0}.modal{padding:10px}.modal-card{width:100%;max-width:100%;padding:15px}.form-grid{grid-template-columns:1fr!important}.form-grid .span2{grid-column:auto}.guest-controls{grid-template-columns:1fr!important}.guest-top{align-items:flex-start}.guest-brand{white-space:normal;font-size:17px}.guest-top .guest-back{flex:0 0 auto}
   /* Danh sách học sinh: ba thao tác luôn nằm cùng một hàng và chia đều chiều rộng. */
@@ -7306,6 +8032,158 @@ button.avatar{border:0!important;appearance:none!important;-webkit-appearance:no
   #aiPlanBox .mini {
     color: var(--cm-text-muted) !important;
   }
+
+  /* Conduct Week/Month Management & Semester Monthly Synthesis Table */
+  .conduct-period-card {
+    margin-bottom: 14px;
+    padding: 14px 16px !important;
+    display: grid;
+    gap: 12px;
+  }
+  .conduct-period-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .conduct-mode-group {
+    min-width: 200px;
+    flex: 0 1 230px;
+    display: grid;
+    gap: 5px;
+  }
+  .conduct-mode-group label,
+  .conduct-nav-group label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--cm-text-secondary, #475569);
+  }
+  .conduct-nav-group {
+    flex: 1 1 360px;
+    display: grid;
+    gap: 5px;
+  }
+  .conduct-stepper {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .conduct-stepper select {
+    flex: 1 1 230px;
+    min-width: 180px;
+  }
+  .conduct-pending-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: var(--cm-text-primary);
+    font-size: 13px;
+  }
+  .conduct-period-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .cps-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--cm-surface-soft, #f8fafc);
+    border: 1px solid var(--cm-border, #e2e8f0);
+    display: grid;
+    gap: 4px;
+  }
+  .cps-item.good { border-left: 4px solid #16a34a; }
+  .cps-item.bad  { border-left: 4px solid #dc2626; }
+  .cps-item.warn { border-left: 4px solid #f59e0b; }
+  .cps-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--cm-text-muted, #64748b);
+  }
+  .cps-val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--cm-text-primary);
+  }
+  .conduct-filter-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(180px, 1.4fr) repeat(3, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  .semester-quick-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .semester-quick-pills .btn.active-sem-pill {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #2563eb !important;
+  }
+  .semester-monthly-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .semester-monthly-wrap {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table.semester-monthly-table {
+    width: 100% !important;
+    min-width: 780px;
+    table-layout: auto !important;
+  }
+  .table.semester-monthly-table th,
+  .table.semester-monthly-table td {
+    text-align: center;
+    padding: 9px 8px !important;
+    vertical-align: middle;
+  }
+  .table.semester-monthly-table td.sm-month-cell {
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .table.semester-monthly-table td.sm-month-cell:hover {
+    background: rgba(37, 99, 235, 0.08) !important;
+  }
+  .sm-score {
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: var(--cm-text-primary);
+  }
+  .sm-summary-text {
+    font-size: 12px !important;
+    font-weight: 700;
+    color: var(--cm-text-secondary);
+    white-space: nowrap;
+  }
+  .sm-foot-row td {
+    background: var(--cm-surface-soft, #f1f5f9) !important;
+    border-top: 2px solid var(--cm-border, #cbd5e1) !important;
+  }
+  @media (max-width: 768px) {
+    .conduct-filter-toolbar {
+      grid-template-columns: 1fr !important;
+    }
+    .semester-monthly-wrap {
+      overflow-x: auto !important;
+    }
+    #page-reports .semester-monthly-wrap > .table.semester-monthly-table {
+      display: table !important;
+      min-width: 760px !important;
+    }
+  }
   #aiApiKeyConfigCard {
     background: var(--cm-surface-soft, #f8fafc) !important;
     border: 1px solid var(--cm-border, #93c5fd) !important;
@@ -7351,7 +8229,7 @@ button.avatar{border:0!important;appearance:none!important;-webkit-appearance:no
     #page-attendance .table-wrap>.table tr,
     #page-conduct .table-wrap>.table:not(.guide-table) tr,
     #page-competition .table-wrap>.table tr,
-    #page-reports .table-wrap>.table tr,
+    #page-reports .table-wrap>.table:not(.semester-monthly-table) tr,
     .guest-student-conduct .table-wrap>.table tr {
       background: var(--cm-surface) !important;
       border: 1px solid var(--cm-border) !important;
@@ -7362,7 +8240,7 @@ button.avatar{border:0!important;appearance:none!important;-webkit-appearance:no
     #page-attendance .table-wrap>.table td,
     #page-conduct .table-wrap>.table:not(.guide-table) td,
     #page-competition .table-wrap>.table td,
-    #page-reports .table-wrap>.table td,
+    #page-reports .table-wrap>.table:not(.semester-monthly-table) td,
     .guest-student-conduct .table-wrap>.table td {
       background: var(--cm-surface) !important;
       color: var(--cm-text-primary) !important;
