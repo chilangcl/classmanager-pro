@@ -1,5 +1,5 @@
 /* Sổ Chủ Nhiệm Số — ClassManager Pro Service Worker (Standalone PWA v2026) */
-const CACHE_NAME = 'classmanager-pro-pwa-v2026-2';
+const CACHE_NAME = 'classmanager-pro-pwa-v2026-3';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,27 @@ const STATIC_ASSETS = [
   './icon-512.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
-  './icon.svg'
+  './icon.svg',
+  './css/base.css',
+  './css/modules.css',
+  './css/theme-25d.css',
+  './css/pwa.css',
+  './js/ui-helpers.js',
+  './js/auth.js',
+  './js/dashboard.js',
+  './js/students.js',
+  './js/attendance.js',
+  './js/conduct.js',
+  './js/reports.js',
+  './js/users.js',
+  './js/excel-settings.js',
+  './js/ai.js',
+  './js/classes-guest.js',
+  './js/notifications-pwa.js',
+  './js/vnedu-export.js',
+  './js/parentmsg.js',
+  './js/bulk-code-update.js',
+  './js/theme-pwa-engine.js'
 ];
 
 self.addEventListener('install', (event) => {
