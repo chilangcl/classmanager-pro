@@ -229,7 +229,7 @@
     if(cr.error)throw cr.error;
     const ru=await sb.from('class_user_roles').upsert({user_id:currentUser.id,class_id:cr.data.id,role:'admin',scope:'Toàn lớp'},{onConflict:'user_id,class_id'});
     if(ru.error)console.warn(ru.error);
-    const cs=await sb.from('class_state').insert({class_id:stateKey,data:{settings:{teacher:currentUser.name,className:name,year:y.name,groups},students:[],attendance:{},scores:{},conduct:[],activity:[]},updated_by:currentUser.id,version:1});
+    const cs=await sb.from('class_state').insert({class_id:stateKey,data:{settings:{teacher:isSystemAdmin()?'':(currentUser?.name||''),className:name,year:y.name,groups},students:[],attendance:{},scores:{},conduct:[],activity:[]},updated_by:currentUser.id,version:1});
     if(cs.error)console.warn(cs.error);
     resetClassForm();await myRefreshClasses();
     note('myClassStatus','✅ Đã tạo lớp '+name+' – '+y.name+'. Bấm "🚪 Vào lớp" để bắt đầu làm việc với lớp.');
@@ -647,7 +647,7 @@ async function loadGuestDashboard(){
       const meta=guestClasses.find(x=>x.state_key===key)||{};
       const cls={
         class_name:settings.className||meta.class_name||'Lớp',
-        teacher:settings.teacher||'',
+        teacher:settings.teacher||meta.teacher||'',
         year:settings.year||meta.year||''
       };
 
@@ -711,7 +711,7 @@ async function loadGuestDashboard(){
       <div class="page-head">
         <div>
           <h2>${guestEsc(cls.class_name)}</h2>
-          <div class="guest-muted">GVCN: ${guestEsc(cls.teacher)} · Năm học ${guestEsc(cls.year)}</div>
+          <div class="guest-muted">GVCN: ${guestEsc(cls.teacher||'Chưa phân công')} · Năm học ${guestEsc(cls.year)}</div>
         </div>
         <div class="badge b-green">🟢 Dữ liệu trực tuyến</div>
       </div>

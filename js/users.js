@@ -25,6 +25,22 @@ async function verifyGvcnCanManageTarget(userId,classId){
   if(targetProf && ['admin','gvcn'].includes(String(targetProf.role||'').toLowerCase())) throw new Error('GVCN chỉ được quản lý tài khoản học sinh/ban cán sự lớp mình chủ nhiệm.');
   return true;
 }
+async function syncClassTeacherName(stateKey,teacherName,classDbId,teacherUserId){
+  if(!stateKey||!teacherName)return;
+  try{
+    const {data:row,error}=await sb.from('class_state').select('data,version').eq('class_id',stateKey).maybeSingle();
+    if(!error && row?.data){
+      const nextData={...row.data,settings:{...(row.data.settings||{}),teacher:teacherName}};
+      if((row.data.settings?.teacher||'')!==teacherName){
+        await sb.from('class_state').update({data:nextData,updated_by:currentUser?.id||null,updated_at:new Date().toISOString(),version:(Number(row.version)||0)+1}).eq('class_id',stateKey);
+        if(currentStateKey===stateKey && state?.settings){state.settings.teacher=teacherName;try{saveLocal()}catch(e){}}
+      }
+    }
+    if(classDbId && teacherUserId){
+      await sb.from('classes').update({homeroom_teacher_id:teacherUserId}).eq('id',classDbId);
+    }
+  }catch(e){console.warn('Không đồng bộ được tên GVCN cho lớp',stateKey,e);}
+}
 async function renderUsers(){
  const el=document.getElementById('usersBody');if(!el)return;
  try{
@@ -36,6 +52,10 @@ async function renderUsers(){
    const rows=(data||[]).map(u=>{const a=(assign||[]).filter(x=>x.user_id===u.id);return a.length?a.map(x=>({u,x})):[{u,x:null}]});
    window.cmUsersCache=rows.flat().filter(o=>o.x).map(o=>({name:o.u.name,username:o.u.username,role:o.x.role||o.u.role,class_id:o.x.class_id}));
    el.innerHTML=rows.flat().map(o=>`<tr><td><b>${esc(o.u.username||'')}</b></td><td>${esc(o.u.name||'')}</td><td>${esc(cmRoleLabel(o))}</td><td>${esc(o.x?.classes?.class_name||o.u.scope||'')}</td><td><span class="badge b-green">Hoạt động</span></td><td>${userActionButtons(o)}</td></tr>`).join('')||'<tr><td colspan="6">Chưa có tài khoản.</td></tr>';
+   // Tự động đồng bộ tên GVCN thật vào class_state cho tất cả các lớp đã gán GVCN (sửa lỗi hiển thị nhầm tên Admin ở chế độ Khách)
+   rows.flat().filter(o=>o.x && (o.x.role==='gvcn'||o.u.role==='gvcn') && o.x.classes?.state_key && o.u.name).forEach(o=>{
+     syncClassTeacherName(o.x.classes.state_key, o.u.name, o.x.class_id, o.u.id);
+   });
   }else{
    // GVCN: CHỈ nhìn thấy và quản lý tài khoản học sinh / ban cán sự thuộc lớp mình chủ nhiệm
    const managedIds=await getManagedClassIdsForCurrentUser();
@@ -147,6 +167,9 @@ async function createClassUser(){
     if(!isSystemAdmin()) await assertClassAccess(classId);
     const {data,error}=await sb.functions.invoke('create-class-user',{body:{username,name,password,role,class_id:classId,scope:'Toàn lớp',created_by:currentUser.id}});
     if(error)throw error;if(!data?.ok)throw new Error(data?.error||'Không tạo được tài khoản');
+    if(role==='gvcn' && targetClass?.state_key){
+      await syncClassTeacherName(targetClass.state_key, name, targetClass.id, data?.user_id||data?.user?.id||null);
+    }
     const roleText=role==='gvcn'?'tài khoản GVCN':role.startsWith('to')?`tài khoản Tổ trưởng tổ ${role.replace('to','')}`:role==='loptruong'?'tài khoản Lớp trưởng':role==='loppho'?'tài khoản Lớp phó':'tài khoản cán bộ lớp';
     userCreateNotice(`✅ Đã tạo ${roleText} ${username} (${name}) cho ${targetClass.class_name}.`);
     document.getElementById('newUsername').value='';document.getElementById('newUsername').dataset.auto='1';document.getElementById('newName').value='';document.getElementById('newPassword').value='';

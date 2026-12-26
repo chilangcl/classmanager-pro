@@ -49,7 +49,7 @@ function defaultConductGuide(){
   };
 }
 let state=seed(), currentUser=null, editingStudent=null, availableClasses=[];
-function seed(){return {settings:{teacher:'Nguyễn Văn Hoàng',className:'12A8',year:'2026-2027',groups:4,conductRules:{base:100,good:96,fair:90,pass:85},conductGuide:defaultConductGuide(),weekSchedule:{}},students:[],attendance:{},attendanceLocks:{},scores:{},conduct:[],activity:[],auditLog:[],notifications:[]}}
+function seed(){return {settings:{teacher:'',className:'12A8',year:'2026-2027',groups:4,conductRules:{base:100,good:96,fair:90,pass:85},conductGuide:defaultConductGuide(),weekSchedule:{}},students:[],attendance:{},attendanceLocks:{},scores:{},conduct:[],activity:[],auditLog:[],notifications:[]}}
 function sanitizeStudentsPrivacy(targetState){
   const stObj=targetState||(typeof state!=='undefined'?state:null);
   if(!stObj||!Array.isArray(stObj.students))return false;
@@ -301,8 +301,14 @@ async function loadCloudState(){
     // thông báo đã xóa hiện lại mỗi lần đăng nhập — đây chính là lỗi đã xảy ra và đã được sửa.
     state.settings={...seed().settings,...(state.settings||{}),conductRules:{...seed().settings.conductRules,...(state.settings?.conductRules||{})},conductGuide:(state.settings?.conductGuide&&(state.settings.conductGuide.deduct||state.settings.conductGuide.bonus))?state.settings.conductGuide:seed().settings.conductGuide,className:currentClass?.class_name||state.settings?.className||'12A8',year:currentClass?.year||state.settings?.year||'2026-2027',groups:currentClass?.group_count||state.settings?.groups||4};
     const hadLegacyPersonalFields=sanitizeStudentsPrivacy(state);
+    // Tự động đồng bộ tên GVCN thật của lớp khi GVCN đăng nhập (tránh bị giữ tên Admin tạo lớp trước đó)
+    let teacherSynced=false;
+    if(isGVCN() && currentUser?.name && state.settings.teacher!==currentUser.name){
+      state.settings.teacher=currentUser.name;
+      teacherSynced=true;
+    }
     saveLocal();
-    if(hadLegacyPersonalFields&&isAdmin()){
+    if((hadLegacyPersonalFields||teacherSynced)&&isAdmin()&&!(currentClass?.is_archived||currentClass?.is_locked)){
       Promise.resolve(pushCloud()).catch(()=>{});
     }
     subscribeClassRealtime();
@@ -493,8 +499,14 @@ async function refreshCloud(silent=false){
     currentStateVersion=Number(data.version)||0;
     state.settings={...(state.settings||{}),className:currentClass?.class_name||state.settings?.className,year:currentClass?.year||state.settings?.year,groups:currentClass?.group_count||state.settings?.groups};
     const hadLegacyPersonalFields=sanitizeStudentsPrivacy(state);
+    // Tự động đồng bộ tên GVCN thật của lớp khi GVCN đăng nhập (tránh bị giữ tên Admin tạo lớp trước đó)
+    let teacherSynced=false;
+    if(isGVCN() && currentUser?.name && state.settings.teacher!==currentUser.name){
+      state.settings.teacher=currentUser.name;
+      teacherSynced=true;
+    }
     saveLocal();
-    if(hadLegacyPersonalFields&&isAdmin()){
+    if((hadLegacyPersonalFields||teacherSynced)&&isAdmin()&&!(currentClass?.is_archived||currentClass?.is_locked)){
       Promise.resolve(pushCloud()).catch(()=>{});
     }
     renderAll();
