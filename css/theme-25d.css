@@ -1160,6 +1160,58 @@
     border: 1.5px solid var(--cm-border-strong, #e6c6a4) !important;
   }
 
+  /* 13. ADMIN HUB, MANAGE TABS & RBAC CARD — WARM 2.5D HARMONY */
+  .ah-hero {
+    background: var(--cm-hero-gradient) !important;
+    border-radius: 26px !important;
+    border: 2px solid rgba(255, 255, 255, 0.34) !important;
+    box-shadow: 0 7px 0 #c2410c, 0 22px 44px -12px rgba(234, 88, 12, 0.38), inset 0 2px 0 rgba(255, 255, 255, 0.40) !important;
+  }
+  .ah-hero h2, .ah-hero p, .ah-hero .ah-hello {
+    color: #ffffff !important;
+  }
+  .hub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .hub-nav button,
+  .mc-tab {
+    background: var(--cm-surface) !important;
+    color: var(--cm-text-secondary) !important;
+    border: 1.5px solid var(--cm-border-strong) !important;
+    border-radius: 13px !important;
+    padding: 9px 15px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 0 var(--cm-edge-3d-soft), 0 4px 10px -3px rgba(180, 83, 9, 0.12) !important;
+    transition: all 0.16s ease !important;
+  }
+  .hub-nav button:hover,
+  .mc-tab:hover {
+    background: var(--cm-surface-soft) !important;
+    color: var(--cm-primary) !important;
+    border-color: var(--cm-primary) !important;
+    transform: translateY(-1.5px);
+  }
+  .hub-nav button.active,
+  .mc-tab.active {
+    background: var(--cm-primary-gradient) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: var(--cm-shadow-btn) !important;
+    font-weight: 800 !important;
+  }
+  #rbacInfoCard {
+    background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%) !important;
+    border: 1.5px solid #86efac !important;
+    border-left: 5px solid #10b981 !important;
+  }
+  html[data-cm-theme="dark"] #rbacInfoCard {
+    background: rgba(16, 185, 129, 0.10) !important;
+    border-color: rgba(52, 211, 153, 0.35) !important;
+  }
+
   /* Mobile Responsive Refinements */
   @media (max-width: 680px) {
     .cm-utility-grid {
