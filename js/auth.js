@@ -256,7 +256,7 @@ function goAdminHub(){if(isSystemAdmin())enterAdminHub()}
 function hubNavSync(){
   const bar=document.getElementById('hubNavBar');if(!bar)return;
   const pg=(document.querySelector('.page.active')?.id||'').replace('page-','');
-  const tab=document.getElementById('mcTabClasses')?.classList.contains('active')?'classes':'years';
+  const tab=document.getElementById('mcTabPromote')?.classList.contains('active')?'promote':document.getElementById('mcTabClasses')?.classList.contains('active')?'classes':'years';
   bar.querySelectorAll('button[data-hub]').forEach(b=>{const k=b.dataset.hub;b.classList.toggle('active',(k==='adminhome'&&pg==='adminhome')||(k==='users'&&pg==='users')||(pg==='classes'&&k===tab))});
 }
 function leaveHubMode(){

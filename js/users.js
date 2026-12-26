@@ -41,6 +41,51 @@ async function syncClassTeacherName(stateKey,teacherName,classDbId,teacherUserId
     }
   }catch(e){console.warn('Không đồng bộ được tên GVCN cho lớp',stateKey,e);}
 }
+function cmRoleOrder(r){
+  const k=String(r||'').toLowerCase();
+  if(k==='admin')return 0;
+  if(k==='gvcn')return 1;
+  if(k==='loptruong')return 2;
+  if(k==='loppho')return 3;
+  if(/^to[1-4]$/.test(k))return 4+Number(k.slice(2));
+  return 9;
+}
+function cmRoleBadgeHtml(o){
+  const r=String(o.x?.role||o.u.role||'').toLowerCase();
+  const label=cmRoleLabel(o);
+  if(r==='admin') return `<span class="badge b-red">🛡️ ${esc(label)}</span>`;
+  if(r==='gvcn') return `<span class="badge b-blue">👨‍🏫 ${esc(label)}</span>`;
+  if(r==='loptruong') return `<span class="badge b-yellow">⭐ ${esc(label)}</span>`;
+  if(r==='loppho') return `<span class="badge b-green">📘 ${esc(label)}</span>`;
+  if(/^to[1-4]$/.test(r)) return `<span class="badge b-gray">🚩 ${esc(label)}</span>`;
+  return `<span class="badge b-gray">${esc(label)}</span>`;
+}
+function applyUsersFilter(){
+  const el=document.getElementById('usersBody');if(!el)return;
+  const allRows=Array.isArray(window.cmUsersDisplayRows)?window.cmUsersDisplayRows:[];
+  const q=String(document.getElementById('usersSearchInput')?.value||'').trim().toLowerCase();
+  const rf=String(document.getElementById('usersRoleFilter')?.value||'');
+  const cf=String(document.getElementById('usersClassFilter')?.value||'');
+  const filtered=allRows.filter(o=>{
+    const role=String(o.x?.role||o.u.role||'').toLowerCase();
+    if(rf==='admin' && role!=='admin') return false;
+    if(rf==='gvcn' && role!=='gvcn') return false;
+    if(rf==='officer' && ['admin','gvcn'].includes(role)) return false;
+    if(cf && role!=='admin' && String(o.x?.class_id||'')!==cf) return false;
+    if(q){
+      const hay=`${o.u.username||''} ${o.u.name||''} ${cmRoleLabel(o)} ${o.classDisplay||''}`.toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const badge=document.getElementById('usersCountBadge');
+  if(badge) badge.textContent=`${filtered.length} tài khoản`;
+  el.innerHTML=filtered.length
+    ? filtered.map(o=>`<tr><td><b>${esc(o.u.username||'')}</b></td><td>${esc(o.u.name||'')}</td><td>${cmRoleBadgeHtml(o)}</td><td>${o.isAllSystem?`<span class="badge b-blue">🌐 ${esc(o.classDisplay)}</span>`:esc(o.classDisplay||'—')}</td><td><span class="badge b-green">Hoạt động</span></td><td><div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">${userActionButtons(o)}</div></td></tr>`).join('')
+    : `<tr><td colspan="6" class="empty">Không có tài khoản nào phù hợp bộ lọc.</td></tr>`;
+}
+window.applyUsersFilter=applyUsersFilter;
+
 async function renderUsers(){
  const el=document.getElementById('usersBody');if(!el)return;
  try{
@@ -49,11 +94,40 @@ async function renderUsers(){
    if(error)throw error;
    const {data:assign,error:aErr}=await sb.from('class_user_roles').select('user_id,class_id,role,scope,classes(class_name,state_key,academic_years(name))');
    if(aErr)throw aErr;
-   const rows=(data||[]).map(u=>{const a=(assign||[]).filter(x=>x.user_id===u.id);return a.length?a.map(x=>({u,x})):[{u,x:null}]});
-   window.cmUsersCache=rows.flat().filter(o=>o.x).map(o=>({name:o.u.name,username:o.u.username,role:o.x.role||o.u.role,class_id:o.x.class_id}));
-   el.innerHTML=rows.flat().map(o=>`<tr><td><b>${esc(o.u.username||'')}</b></td><td>${esc(o.u.name||'')}</td><td>${esc(cmRoleLabel(o))}</td><td>${esc(o.x?.classes?.class_name||o.u.scope||'')}</td><td><span class="badge b-green">Hoạt động</span></td><td>${userActionButtons(o)}</td></tr>`).join('')||'<tr><td colspan="6">Chưa có tài khoản.</td></tr>';
+   const allAssign=assign||[];
+   const totalClassesCount=Array.isArray(availableClasses)&&availableClasses.length?availableClasses.length:new Set(allAssign.map(x=>x.class_id).filter(Boolean)).size;
+   const flatRows=[];
+   for(const u of (data||[])){
+    const uRole=String(u.role||'').toLowerCase();
+    // Tài khoản Admin hệ thống CHỈ hiển thị DUY NHẤT 1 dòng (không lặp lại theo số lớp)
+    if(uRole==='admin'){
+     flatRows.push({u,x:null,isAllSystem:true,classDisplay:`Toàn hệ thống${totalClassesCount?' ('+totalClassesCount+' lớp)':''}`});
+     continue;
+    }
+    const a=allAssign.filter(x=>x.user_id===u.id);
+    if(a.length){
+     for(const x of a){
+      flatRows.push({u,x,isAllSystem:false,classDisplay:x.classes?.class_name||u.scope||''});
+     }
+    }else{
+     flatRows.push({u,x:null,isAllSystem:false,classDisplay:u.scope||'Chưa gán lớp'});
+    }
+   }
+   flatRows.sort((a,b)=>cmRoleOrder(a.x?.role||a.u.role)-cmRoleOrder(b.x?.role||b.u.role)||String(a.classDisplay||'').localeCompare(String(b.classDisplay||''),'vi')||String(a.u.username||'').localeCompare(String(b.u.username||''),'vi'));
+   window.cmUsersDisplayRows=flatRows;
+   window.cmUsersCache=flatRows.filter(o=>o.x).map(o=>({name:o.u.name,username:o.u.username,role:o.x.role||o.u.role,class_id:o.x.class_id}));
+   // Nạp bộ lọc lớp cho Admin
+   const cfSel=document.getElementById('usersClassFilter');
+   if(cfSel){
+    const prev=cfSel.value;
+    const seenCls=new Map();
+    flatRows.forEach(o=>{if(o.x?.class_id&&o.x?.classes?.class_name)seenCls.set(o.x.class_id,o.x.classes.class_name+(o.x.classes?.academic_years?.name?' · '+o.x.classes.academic_years.name:''))});
+    cfSel.innerHTML='<option value="">Tất cả các lớp</option>'+[...seenCls.entries()].sort((a,b)=>a[1].localeCompare(b[1],'vi')).map(([id,lbl])=>`<option value="${esc(id)}">${esc(lbl)}</option>`).join('');
+    if(prev&&seenCls.has(prev))cfSel.value=prev;
+   }
+   applyUsersFilter();
    // Tự động đồng bộ tên GVCN thật vào class_state cho tất cả các lớp đã gán GVCN (sửa lỗi hiển thị nhầm tên Admin ở chế độ Khách)
-   rows.flat().filter(o=>o.x && (o.x.role==='gvcn'||o.u.role==='gvcn') && o.x.classes?.state_key && o.u.name).forEach(o=>{
+   flatRows.filter(o=>o.x && (o.x.role==='gvcn'||o.u.role==='gvcn') && o.x.classes?.state_key && o.u.name).forEach(o=>{
      syncClassTeacherName(o.x.classes.state_key, o.u.name, o.x.class_id, o.u.id);
    });
   }else{
@@ -63,6 +137,7 @@ async function renderUsers(){
    const scopeClassIds=(currentClass?.id && managedIds.includes(currentClass.id))?[currentClass.id]:managedIds;
    if(!scopeClassIds.length){
     window.cmUsersCache=[];
+    window.cmUsersDisplayRows=[];
     el.innerHTML='<tr><td colspan="6">Bạn chưa được phân công chủ nhiệm lớp nào.</td></tr>';
     populateNewClassSelect();
     return;
@@ -73,6 +148,8 @@ async function renderUsers(){
    const userIds=[...new Set(studentAssign.map(x=>x.user_id).filter(Boolean))];
    if(!userIds.length){
     window.cmUsersCache=[];
+    window.cmUsersDisplayRows=[];
+    const badge=document.getElementById('usersCountBadge');if(badge)badge.textContent='0 tài khoản';
     el.innerHTML=`<tr><td colspan="6">Chưa có tài khoản học sinh/ban cán sự nào${currentClass?' trong lớp '+esc(currentClass.class_name):''}.</td></tr>`;
     populateNewClassSelect();
     return;
@@ -84,11 +161,12 @@ async function renderUsers(){
    for(const x of studentAssign){
     const u=profMap.get(x.user_id);
     if(!u)continue;
-    flatRows.push({u,x});
+    flatRows.push({u,x,isAllSystem:false,classDisplay:x.classes?.class_name||currentClass?.class_name||''});
    }
-   flatRows.sort((a,b)=>String(a.u.username||'').localeCompare(String(b.u.username||''),'vi'));
+   flatRows.sort((a,b)=>cmRoleOrder(a.x?.role||a.u.role)-cmRoleOrder(b.x?.role||b.u.role)||String(a.u.username||'').localeCompare(String(b.u.username||''),'vi'));
+   window.cmUsersDisplayRows=flatRows;
    window.cmUsersCache=flatRows.map(o=>({name:o.u.name,username:o.u.username,role:o.x.role||o.u.role,class_id:o.x.class_id}));
-   el.innerHTML=flatRows.map(o=>`<tr><td><b>${esc(o.u.username||'')}</b></td><td>${esc(o.u.name||'')}</td><td>${esc(cmRoleLabel(o))}</td><td>${esc(o.x?.classes?.class_name||currentClass?.class_name||'')}</td><td><span class="badge b-green">Hoạt động</span></td><td>${userActionButtons(o)}</td></tr>`).join('')||`<tr><td colspan="6">Chưa có tài khoản học sinh/ban cán sự nào${currentClass?' trong lớp '+esc(currentClass.class_name):''}.</td></tr>`;
+   applyUsersFilter();
   }
   populateNewClassSelect();
  }catch(e){el.innerHTML=`<tr><td colspan="6">Không tải được danh sách tài khoản: ${esc(e.message||e)}</td></tr>`}
