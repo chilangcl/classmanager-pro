@@ -81,7 +81,7 @@ function applyUsersFilter(){
   const badge=document.getElementById('usersCountBadge');
   if(badge) badge.textContent=`${filtered.length} tài khoản`;
   el.innerHTML=filtered.length
-    ? filtered.map(o=>`<tr><td><b>${esc(o.u.username||'')}</b></td><td>${esc(o.u.name||'')}</td><td>${cmRoleBadgeHtml(o)}</td><td>${o.isAllSystem?`<span class="badge b-blue">🌐 ${esc(o.classDisplay)}</span>`:esc(o.classDisplay||'—')}</td><td><span class="badge b-green">Hoạt động</span></td><td><div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">${userActionButtons(o)}</div></td></tr>`).join('')
+    ? filtered.map(o=>`<tr><td data-label="Tài khoản"><b>${esc(o.u.username||'')}</b></td><td data-label="Họ tên">${esc(o.u.name||'')}</td><td data-label="Vai trò">${cmRoleBadgeHtml(o)}</td><td data-label="Lớp">${o.isAllSystem?`<span class="badge b-blue">🌐 ${esc(o.classDisplay)}</span>`:esc(o.classDisplay||'—')}</td><td data-label="Trạng thái"><span class="badge b-green">Hoạt động</span></td><td data-label="Thao tác" class="user-row-actions"><div class="user-actions-wrap">${userActionButtons(o)}</div></td></tr>`).join('')
     : `<tr><td colspan="6" class="empty">Không có tài khoản nào phù hợp bộ lọc.</td></tr>`;
 }
 window.applyUsersFilter=applyUsersFilter;
