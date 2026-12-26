@@ -79,11 +79,14 @@
 
  /* ================= TAB ================= */
  window.mySetManageTab=function(tab){
-  mcTab=tab==='classes'?'classes':'years';
+  mcTab=(tab==='classes'||tab==='promote')?tab:'years';
   $('mcPaneYears')?.classList.toggle('hidden',mcTab!=='years');
   $('mcPaneClasses')?.classList.toggle('hidden',mcTab!=='classes');
+  $('mcPanePromote')?.classList.toggle('hidden',mcTab!=='promote');
   $('mcTabYears')?.classList.toggle('active',mcTab==='years');
   $('mcTabClasses')?.classList.toggle('active',mcTab==='classes');
+  $('mcTabPromote')?.classList.toggle('active',mcTab==='promote');
+  if(mcTab==='promote') try{renderPromoteSelectors();myPromoteRefreshPreview()}catch(e){console.warn(e)}
   try{hubNavSync()}catch(e){}
  };
  window.adminHubGo=function(tab){showPage('classes');mySetManageTab(tab)};
@@ -125,7 +128,193 @@
   try{await loadAvailableClasses(currentUser.id)}catch(e){note('myClassStatus','❌ Không tải được danh sách lớp: '+friendlyErr(e),true);return}
   await loadYears();
   renderYears();renderClassForm();renderClasses();
+  if(mcTab==='promote'){renderPromoteSelectors();await myPromoteRefreshPreview()}
   mySetManageTab(mcTab);
+ };
+
+ /* ================= LÊN LỚP / CHUYỂN NĂM HỌC MỚI (1 CHẠM) ================= */
+ function suggestPromotedClass(cls){
+  const oldName=String(cls.class_name||'').trim();
+  const oldGrade=Number(cls.grade)||Number((oldName.match(/^(10|11|12)/)||[])[1])||0;
+  if(oldGrade===10){
+   const nextName=/^10/.test(oldName)?oldName.replace(/^10/,'11'):oldName;
+   return {checked:true,newName:nextName,newGrade:11,note:'Tự động lên khối 10 → 11'};
+  }
+  if(oldGrade===11){
+   const nextName=/^11/.test(oldName)?oldName.replace(/^11/,'12'):oldName;
+   return {checked:true,newName:nextName,newGrade:12,note:'Tự động lên khối 11 → 12'};
+  }
+  if(oldGrade===12){
+   return {checked:false,newName:oldName,newGrade:12,note:'Khối 12 (đã tốt nghiệp — mặc định bỏ chọn)'};
+  }
+  return {checked:true,newName:oldName,newGrade:oldGrade||10,note:'Giữ nguyên tên lớp (có thể sửa)'};
+ }
+ function renderPromoteSelectors(){
+  const fromSel=$('promoFromYear'),toSel=$('promoToYear');
+  if(!fromSel||!toSel)return;
+  const prevFrom=fromSel.value,prevTo=toSel.value;
+  const opts=mcYears.map(y=>`<option value="${esc(y.id)}">${esc(y.name)}${y.is_locked?' (đã khóa)':''}</option>`).join('');
+  fromSel.innerHTML=opts||'<option value="">— Chưa có năm học —</option>';
+  const activeOpts=mcYears.filter(y=>!y.is_locked).map(y=>`<option value="${esc(y.id)}">${esc(y.name)}</option>`).join('');
+  toSel.innerHTML=activeOpts||'<option value="">— Chưa có năm học mới đang mở —</option>';
+  if(prevFrom&&mcYears.some(y=>y.id===prevFrom))fromSel.value=prevFrom;
+  else if(mcYears.length>=2)fromSel.value=mcYears[1].id;
+  else if(mcYears.length===1)fromSel.value=mcYears[0].id;
+  if(prevTo&&mcYears.some(y=>y.id===prevTo&&!y.is_locked))toSel.value=prevTo;
+  else{
+   const diff=mcYears.find(y=>!y.is_locked&&y.id!==fromSel.value);
+   if(diff)toSel.value=diff.id;
+  }
+ }
+ window.myPromoteRefreshPreview=async function(){
+  const body=$('promoPreviewBody');if(!body)return;
+  const fromId=$('promoFromYear')?.value||'',toId=$('promoToYear')?.value||'';
+  if(!fromId||!toId){
+   body.innerHTML='<tr><td colspan="6"><div class="empty">Hãy tạo ít nhất 2 năm học (năm học cũ và năm học mới) ở tab "🗓️ Năm học" trước khi lên lớp.</div></td></tr>';
+   return;
+  }
+  if(fromId===toId){
+   body.innerHTML='<tr><td colspan="6"><div class="empty">⚠️ Năm học cũ và năm học mới đang trùng nhau. Hãy chọn 2 năm học khác nhau.</div></td></tr>';
+   return;
+  }
+  const srcClasses=classesOf(fromId);
+  if(!srcClasses.length){
+   body.innerHTML='<tr><td colspan="6"><div class="empty">Năm học nguồn chưa có lớp nào để lên lớp.</div></td></tr>';
+   return;
+  }
+  const dstNames=new Set(classesOf(toId).map(c=>String(c.class_name||'').trim().toLowerCase()));
+  body.innerHTML='<tr><td colspan="6"><div class="empty">⏳ Đang tải danh sách lớp & sĩ số...</div></td></tr>';
+  const countMap=new Map();
+  try{
+   const keys=srcClasses.map(c=>c.state_key).filter(Boolean);
+   if(keys.length){
+    const {data:states}=await sb.from('class_state').select('class_id,data').in('class_id',keys);
+    (states||[]).forEach(r=>{
+     const n=Array.isArray(r.data?.students)?r.data.students.length:0;
+     countMap.set(r.class_id,n);
+    });
+   }
+  }catch(e){console.warn(e)}
+  body.innerHTML=srcClasses.map(c=>{
+   const sug=suggestPromotedClass(c);
+   const exists=dstNames.has(sug.newName.trim().toLowerCase());
+   const checked=sug.checked&&!exists;
+   const cnt=countMap.has(c.state_key)?countMap.get(c.state_key):'—';
+   const noteTxt=exists?`⚠️ Lớp "${sug.newName}" đã có ở năm học đích`:sug.note;
+   return `<tr data-promo-src="${esc(c.id)}">
+    <td style="text-align:center"><input type="checkbox" class="promo-chk" ${checked?'checked':''}></td>
+    <td><strong>${esc(c.class_name)}</strong><div class="mini">Khối ${esc(c.grade||'—')} · ${esc(c.group_count||4)} tổ</div></td>
+    <td><input type="text" class="promo-new-name" value="${esc(sug.newName)}" style="min-width:110px"></td>
+    <td><select class="promo-new-grade"><option value="10" ${sug.newGrade===10?'selected':''}>10</option><option value="11" ${sug.newGrade===11?'selected':''}>11</option><option value="12" ${sug.newGrade===12?'selected':''}>12</option></select></td>
+    <td><b>${cnt}</b> HS</td>
+    <td><span class="mini">${esc(noteTxt)}</span></td>
+   </tr>`;
+  }).join('');
+ };
+ window.myRunPromoteClasses=async function(){
+  if(!needAdmin())return;
+  const fromId=$('promoFromYear')?.value||'',toId=$('promoToYear')?.value||'';
+  if(!fromId||!toId||fromId===toId){note('promoStatus','❌ Vui lòng chọn Năm học cũ và Năm học mới khác nhau.',true);return}
+  const toYear=mcYears.find(y=>y.id===toId);
+  if(!toYear||toYear.is_locked){note('promoStatus','❌ Năm học đích không tồn tại hoặc đang bị khóa.',true);return}
+  const keepGvcn=!!$('promoKeepGvcn')?.checked;
+  const lockOld=!!$('promoLockOld')?.checked;
+  const rows=[...document.querySelectorAll('#promoPreviewBody tr[data-promo-src]')];
+  const tasks=[];
+  for(const tr of rows){
+   const chk=tr.querySelector('.promo-chk');
+   if(!chk||!chk.checked)continue;
+   const srcId=tr.dataset.promoSrc;
+   const src=availableClasses.find(c=>c.id===srcId);
+   const newName=(tr.querySelector('.promo-new-name')?.value||'').trim();
+   const newGrade=Number(tr.querySelector('.promo-new-grade')?.value)||11;
+   if(!src||!newName)continue;
+   tasks.push({src,newName,newGrade});
+  }
+  if(!tasks.length){note('promoStatus','⚠️ Vui lòng tích chọn ít nhất 1 lớp cần lên lớp.',true);return}
+  if(!confirm(`LÊN LỚP HÀNG LOẠT SANG NĂM HỌC ${toYear.name}\n\nSố lớp được chọn: ${tasks.length}\n${tasks.map(t=>'• '+t.src.class_name+' → '+t.newName).join('\n')}\n\nDanh sách học sinh và Mã HS sẽ được giữ nguyên; điểm danh & rèn luyện sẽ làm mới cho năm học mới.\nTiếp tục?`))return;
+  const btn=$('promoRunBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Đang lên lớp...'}
+  note('promoStatus','⏳ Đang nhân bản lớp và danh sách học sinh sang năm học '+toYear.name+'...');
+  const dstNames=new Set(classesOf(toId).map(c=>String(c.class_name||'').trim().toLowerCase()));
+  const done=[],skipped=[],failed=[];
+  try{
+   for(const t of tasks){
+    if(dstNames.has(t.newName.toLowerCase())){skipped.push(`${t.newName} (đã tồn tại)`);continue}
+    try{
+     const {data:oldStateRow}=await sb.from('class_state').select('data').eq('class_id',t.src.state_key).maybeSingle();
+     const oldData=oldStateRow?.data||{};
+     const cleanStudents=(Array.isArray(oldData.students)?oldData.students:[]).map(s=>({
+      id:s.id||crypto.randomUUID(),
+      code:String(s.code||'').trim().toUpperCase(),
+      name:String(s.name||'').trim(),
+      group:String(s.group||'1').trim()||'1'
+     }));
+     let gvcnRoles=[];
+     if(keepGvcn){
+      const {data:rList}=await sb.from('class_user_roles').select('user_id,role,scope').eq('class_id',t.src.id).eq('role','gvcn');
+      gvcnRoles=rList||[];
+     }
+     const stateKey=await uniqueStateKey(t.newName+'-'+toYear.name);
+     const homeroomId=(keepGvcn&&gvcnRoles[0]?.user_id)||t.src.homeroom_teacher_id||currentUser.id;
+     const cr=await sb.from('classes').insert({
+      academic_year_id:toId,
+      class_name:t.newName,
+      grade:t.newGrade,
+      group_count:t.src.group_count||4,
+      state_key:stateKey,
+      is_archived:false,
+      homeroom_teacher_id:homeroomId
+     }).select('id').single();
+     if(cr.error)throw cr.error;
+     const newClassId=cr.data.id;
+     await sb.from('class_user_roles').upsert({user_id:currentUser.id,class_id:newClassId,role:'admin',scope:'Toàn lớp'},{onConflict:'user_id,class_id'});
+     for(const gr of gvcnRoles){
+      await sb.from('class_user_roles').upsert({user_id:gr.user_id,class_id:newClassId,role:'gvcn',scope:gr.scope||'Toàn lớp'},{onConflict:'user_id,class_id'});
+     }
+     const newSettings={
+      ...(oldData.settings||{}),
+      teacher:keepGvcn?(oldData.settings?.teacher||''):'',
+      className:t.newName,
+      year:toYear.name,
+      groups:t.src.group_count||4,
+      weekSchedule:{}
+     };
+     const cs=await sb.from('class_state').insert({
+      class_id:stateKey,
+      data:{
+       settings:newSettings,
+       students:cleanStudents,
+       attendance:{},
+       attendanceLocks:{},
+       scores:{},
+       conduct:[],
+       activity:[],
+       auditLog:[],
+       notifications:[]
+      },
+      updated_by:currentUser.id,
+      version:1
+     });
+     if(cs.error)throw cs.error;
+     if(lockOld){
+      await sb.from('classes').update({is_archived:true,archived_at:new Date().toISOString()}).eq('id',t.src.id);
+     }
+     dstNames.add(t.newName.toLowerCase());
+     done.push(`${t.src.class_name} → ${t.newName} (${cleanStudents.length} HS)`);
+    }catch(e){
+     console.error('Lỗi lên lớp',t.src.class_name,e);
+     failed.push(`${t.src.class_name}: ${friendlyErr(e)}`);
+    }
+   }
+   await myRefreshClasses();
+   const parts=[];
+   if(done.length)parts.push(`✅ Đã lên lớp thành công ${done.length} lớp: ${done.join(', ')}.`);
+   if(skipped.length)parts.push(`⏭️ Bỏ qua ${skipped.length} lớp: ${skipped.join(', ')}.`);
+   if(failed.length)parts.push(`❌ Lỗi ${failed.length} lớp: ${failed.join(' | ')}.`);
+   note('promoStatus',parts.join(' '),failed.length>0&&!done.length);
+  }finally{
+   if(btn){btn.disabled=false;btn.textContent='🚀 Lên lớp hàng loạt ngay'}
+  }
  };
  window.myClassFilterChange=renderClasses;
 

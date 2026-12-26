@@ -18,18 +18,106 @@ function openStudent(id=''){
  if(groupEl)groupEl.value=s.group||'1';
  openModal('studentModal');
 }
+function normalizeStudentCode(c){
+  return String(c||'').trim().toUpperCase().replace(/\s+/g,'');
+}
+async function checkStudentCodesUniqueGlobal(codes,opts={}){
+  const normList=[...new Set((codes||[]).map(normalizeStudentCode).filter(Boolean))];
+  if(!normList.length) return {ok:true,conflicts:[],rpcAvailable:true};
+  const excludeStateKey=opts.excludeStateKey!==undefined?opts.excludeStateKey:(typeof currentStateKey!=='undefined'?currentStateKey:null);
+  const excludeStudentId=opts.excludeStudentId||null;
+  const conflicts=[];
+  const seenKey=new Set();
+  const pushConflict=(c)=>{
+    const k=`${c.code}|${c.state_key||''}|${c.student_id||''}`;
+    if(seenKey.has(k))return;
+    seenKey.add(k);
+    conflicts.push(c);
+  };
+  // 1. Kiểm tra trùng trong lớp hiện tại
+  if(!opts.skipLocal){
+    const localList=Array.isArray(opts.localStudents)?opts.localStudents:(state?.students||[]);
+    for(const st of localList){
+      if(excludeStudentId && String(st.id)===String(excludeStudentId)) continue;
+      const sc=normalizeStudentCode(st.code);
+      if(sc && normList.includes(sc)){
+        pushConflict({
+          code:sc,
+          student_id:st.id||'',
+          student_name:st.name||'',
+          class_name:state?.settings?.className||currentClass?.class_name||'Lớp hiện tại',
+          academic_year:state?.settings?.year||currentClass?.year||'',
+          state_key:excludeStateKey||'',
+          local:true
+        });
+      }
+    }
+  }
+  // 2. Kiểm tra trùng trên toàn hệ thống (mọi lớp toàn trường) qua RPC Supabase
+  let rpcAvailable=true;
+  if(typeof sb!=='undefined' && sb){
+    try{
+      const {data,error}=await sb.rpc('check_student_code_unique',{
+        p_codes:normList,
+        p_exclude_state_key:excludeStateKey||null,
+        p_exclude_student_id:excludeStudentId||null
+      });
+      if(error) throw error;
+      (data||[]).forEach(row=>{
+        const sc=normalizeStudentCode(row.code);
+        if(!sc)return;
+        // Nếu cùng lớp hiện tại và đang kiểm tra update theo cùng student_id thì bỏ qua
+        if(excludeStudentId && String(row.student_id)===String(excludeStudentId)) return;
+        pushConflict({
+          code:sc,
+          student_id:row.student_id||'',
+          student_name:row.student_name||'',
+          class_name:row.class_name||row.state_key||'Lớp khác',
+          academic_year:row.academic_year||'',
+          state_key:row.state_key||'',
+          local:false
+        });
+      });
+    }catch(e){
+      rpcAvailable=false;
+      console.warn('Chưa kiểm tra được mã HS toàn trường qua RPC (hãy chạy supabase/rls_and_unique_student_code.sql):',e?.message||e);
+    }
+  }
+  return {ok:conflicts.length===0,conflicts,rpcAvailable};
+}
+function formatStudentCodeConflicts(conflicts,limit=6){
+  if(!conflicts||!conflicts.length)return '';
+  const lines=conflicts.slice(0,limit).map(c=>{
+    const clsText=c.class_name+(c.academic_year?' ('+c.academic_year+')':'');
+    return `• Mã "${c.code}" đã thuộc về em ${c.student_name||'—'} — Lớp ${clsText}`;
+  });
+  if(conflicts.length>limit) lines.push(`• ... và ${conflicts.length-limit} mã trùng khác.`);
+  return `⛔ PHÁT HIỆN TRÙNG MÃ HỌC SINH TRÊN HỆ THỐNG!\n\n${lines.join('\n')}\n\nMỗi học sinh trên toàn trường phải có 1 Mã HS duy nhất. Vui lòng tạo Mã HS khác!`;
+}
+window.normalizeStudentCode=normalizeStudentCode;
+window.checkStudentCodesUniqueGlobal=checkStudentCodesUniqueGlobal;
+window.formatStudentCodeConflicts=formatStudentCodeConflicts;
+
 async function saveStudent(){
- const code=(document.getElementById('sCode')?.value||'').trim(),name=(document.getElementById('sName')?.value||'').trim();
+ const code=normalizeStudentCode(document.getElementById('sCode')?.value||'');
+ const name=(document.getElementById('sName')?.value||'').trim();
  if(!code||!name){alert('Mã HS và họ tên là bắt buộc.');return}
  const group=(document.getElementById('sGroup')?.value||'1').trim()||'1';
+ const check=await checkStudentCodesUniqueGlobal([code],{
+   excludeStateKey:currentStateKey,
+   excludeStudentId:editingStudent||null
+ });
+ if(!check.ok){
+   alert(formatStudentCodeConflicts(check.conflicts));
+   const codeEl=document.getElementById('sCode');
+   if(codeEl){codeEl.focus();codeEl.select?.();}
+   return;
+ }
  const obj={id:editingStudent||crypto.randomUUID(),code,name,group};
  const idx=state.students.findIndex(x=>x.id===editingStudent);
  if(idx>=0)state.students[idx]=obj;
- else{
-   if(state.students.some(x=>String(x.code||'').toUpperCase()===code.toUpperCase())){alert('Mã học sinh đã tồn tại.');return}
-   state.students.push(obj);
- }
- saveData();await pushCloud();log(`${editingStudent?'Cập nhật':'Thêm'} học sinh ${name}`);closeModal('studentModal');renderAll();
+ else state.students.push(obj);
+ saveData();await pushCloud();log(`${editingStudent?'Cập nhật':'Thêm'} học sinh ${name} (${code})`);closeModal('studentModal');renderAll();
 }
 function viewStudent(id){
   if(!currentUser){alert('Vui lòng đăng nhập để xem Hồ sơ học sinh 360°.');return}

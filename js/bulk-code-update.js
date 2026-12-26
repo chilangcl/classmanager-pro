@@ -227,9 +227,23 @@ function bcuPick(i,sid){
 
 async function bcuApply(){
   if(!isAdmin()){alert('🔒 Chỉ GVCN/Admin được cập nhật mã học sinh.');return}
-  if(computeConflicts(bcu.rows,state.students).size){alert('Còn mã bị trùng. Hãy bỏ chọn hoặc sửa file Excel rồi nhập lại.');return}
+  if(computeConflicts(bcu.rows,state.students).size){alert('Còn mã bị trùng trong lớp. Hãy bỏ chọn hoặc sửa file Excel rồi nhập lại.');return}
   const chosen=bcu.rows.filter(r=>r.include&&r.studentId&&r.newCode);
   if(!chosen.length)return;
+  if(typeof checkStudentCodesUniqueGlobal==='function'){
+    const globalCheck=await checkStudentCodesUniqueGlobal(chosen.map(r=>r.newCode),{
+      excludeStateKey:currentStateKey,
+      skipLocal:true
+    });
+    if(!globalCheck.ok){
+      const chosenIds=new Set(chosen.map(r=>String(r.studentId)));
+      const realConflicts=globalCheck.conflicts.filter(c=>!chosenIds.has(String(c.student_id)));
+      if(realConflicts.length){
+        alert(formatStudentCodeConflicts(realConflicts,8));
+        return;
+      }
+    }
+  }
   if(!confirm(`CẬP NHẬT MÃ HỌC SINH HÀNG LOẠT\n\nSố học sinh được đổi mã: ${chosen.length}\nFile: ${bcu.fileName}\n\nĐiểm danh, điểm số, rèn luyện, tài khoản của học sinh được giữ nguyên.\nCó thể hoàn tác lần cập nhật này sau đó.\n\nTiếp tục?`))return;
   const changes=[];
   chosen.forEach(r=>{

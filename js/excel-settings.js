@@ -50,21 +50,47 @@ async function importExcel(e){
 
     const cell=(r,c)=>c>=0?clean(r[c]):'';
     sanitizeStudentsPrivacy(state);
-    let count=0, errors=[], seenCodes=new Set();
+    let errors=[], seenCodes=new Set(), parsedRows=[];
     rows.slice(1).forEach((r,idx)=>{
       const rowNo=idx+2;
       const name=cell(r,cName);
       if(!name)return;
       let code=cell(r,cCode);
       const stt=cell(r,cSTT);
-      if(!code) code=stt?`HS${String(stt).replace(/\D/g,'').padStart(3,'0')}`:`HS${String(state.students.length+count+1).padStart(3,'0')}`;
+      if(!code) code=stt?`HS${String(stt).replace(/\D/g,'').padStart(3,'0')}`:`HS${String(state.students.length+parsedRows.length+1).padStart(3,'0')}`;
       code=code.toUpperCase().replace(/\s+/g,'');
-      if(seenCodes.has(code)){errors.push(`Dòng ${rowNo}: trùng Mã HS ${code}.`);return}
+      if(seenCodes.has(code)){errors.push(`Dòng ${rowNo}: trùng Mã HS ${code} trong file Excel.`);return}
       seenCodes.add(code);
       const rawGroup=String(cell(r,cGroup)||'1').replace(/\D/g,'')||'1';
       if(!['1','2','3','4'].includes(rawGroup)) errors.push(`Dòng ${rowNo}: Tổ "${cell(r,cGroup)}" không hợp lệ (chỉ 1-4).`);
-      const s={id:crypto.randomUUID(),code,name,group:['1','2','3','4'].includes(rawGroup)?rawGroup:'1'};
-      const idxExisting=state.students.findIndex(x=>String(x.code||'').toUpperCase()===code);
+      parsedRows.push({rowNo,code,name,group:['1','2','3','4'].includes(rawGroup)?rawGroup:'1'});
+    });
+    if(!parsedRows.length) throw new Error('Không có dòng học sinh hợp lệ nào để nhập.');
+
+    // Kiểm tra trùng Mã HS trên TOÀN HỆ THỐNG (tất cả các lớp khác)
+    if(typeof checkStudentCodesUniqueGlobal==='function'){
+      resultEl.textContent='⏳ Đang kiểm tra trùng Mã HS trên toàn hệ thống...';
+      const globalCheck=await checkStudentCodesUniqueGlobal(parsedRows.map(x=>x.code),{
+        excludeStateKey:currentStateKey,
+        skipLocal:true
+      });
+      if(!globalCheck.ok){
+        // Loại bỏ các xung đột trùng với chính student_id đã có trong lớp hiện tại (trường hợp lên lớp cùng id)
+        const myIds=new Set((state.students||[]).map(s=>String(s.id)));
+        const realConflicts=globalCheck.conflicts.filter(c=>!myIds.has(String(c.student_id)));
+        if(realConflicts.length){
+          const msg=formatStudentCodeConflicts(realConflicts,8);
+          resultEl.textContent='❌ Đã hủy nhập file do có Mã HS trùng với lớp khác trên hệ thống. Vui lòng đổi sang mã khác trong file Excel rồi nhập lại.';
+          alert(msg);
+          return;
+        }
+      }
+    }
+
+    let count=0;
+    parsedRows.forEach(item=>{
+      const s={id:crypto.randomUUID(),code:item.code,name:item.name,group:item.group};
+      const idxExisting=state.students.findIndex(x=>String(x.code||'').toUpperCase()===item.code);
       if(idxExisting>=0){s.id=state.students[idxExisting].id;state.students[idxExisting]=s}else state.students.push(s);
       count++;
     });
