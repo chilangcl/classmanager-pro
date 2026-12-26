@@ -627,20 +627,33 @@
           <div class="muted">Giao diện chỉ là lớp bảo vệ thứ nhất. Dữ liệu được khóa bằng RLS Supabase: tài khoản chỉ đọc/ghi các dòng thuộc lớp được cấp trong <b>class_user_roles</b>; Admin hệ thống quản trị toàn bộ; GVCN chỉ vào các lớp được cấp.</div>
           <div id="rbacAuditStatus" class="footer-note">Đang kiểm tra quyền của tài khoản...</div>
         </div>
+        <div class="mc-tabs sysadmin-only" id="usersAdminTabs" style="margin-bottom:14px">
+          <button id="usersTabGvcn" type="button" class="mc-tab active" onclick="switchUsersAdminTab('gvcn')">👨‍🏫 Tài khoản GVCN <span id="usersTabGvcnCount" class="badge b-blue" style="margin-left:4px">0</span></button>
+          <button id="usersTabStudents" type="button" class="mc-tab" onclick="switchUsersAdminTab('students')">👨‍🎓 Tài khoản học sinh <span id="usersTabStudentsCount" class="badge b-green" style="margin-left:4px">0</span></button>
+        </div>
+
         <div class="toolbar" id="usersFilterBar" style="margin-bottom:12px">
-          <input id="usersSearchInput" type="search" placeholder="🔍 Tìm theo tài khoản, họ tên..." oninput="applyUsersFilter()" style="flex:1;min-width:200px">
-          <select id="usersRoleFilter" onchange="applyUsersFilter()">
-            <option value="">Tất cả vai trò</option>
-            <option value="admin">Admin hệ thống</option>
-            <option value="gvcn">GVCN</option>
-            <option value="officer">Ban cán sự lớp</option>
-          </select>
-          <select id="usersClassFilter" onchange="applyUsersFilter()" class="sysadmin-only">
-            <option value="">Tất cả các lớp</option>
-          </select>
+          <input id="usersSearchInput" type="search" placeholder="🔍 Tìm theo tài khoản, họ tên, lớp..." oninput="applyUsersFilter()" style="flex:1;min-width:200px">
           <span id="usersCountBadge" class="badge b-blue" style="align-self:center;white-space:nowrap">0 tài khoản</span>
         </div>
-        <div class="table-wrap"><table class="table"><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Vai trò</th><th>Lớp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+
+        <div id="usersStudentClassPicker" class="card hidden" style="margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <h3 style="margin:0">🏫 Chọn lớp để xem tài khoản học sinh</h3>
+              <div class="mini">Nhấn vào lớp cần quản lý để mở danh sách tài khoản ban cán sự của lớp đó.</div>
+            </div>
+            <span id="usersClassPickerCount" class="badge b-gray">0 lớp</span>
+          </div>
+          <div id="usersStudentClassGrid" class="users-class-grid"></div>
+        </div>
+
+        <div id="usersSelectedClassBanner" class="notice ok hidden" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <span id="usersSelectedClassText"></span>
+          <button type="button" class="btn small secondary" onclick="selectUsersStudentClass('')">✕ Thu gọn danh sách lớp</button>
+        </div>
+
+        <div id="usersTableWrap" class="table-wrap"><table class="table"><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Vai trò</th><th>Lớp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersBody"></tbody></table></div>
       </section>
 
       <section id="page-settings" class="page">
