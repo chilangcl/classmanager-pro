@@ -177,6 +177,7 @@
         <div class="mc-tabs">
           <button id="mcTabYears" type="button" class="mc-tab active" onclick="mySetManageTab('years')">🗓️ Năm học</button>
           <button id="mcTabClasses" type="button" class="mc-tab" onclick="mySetManageTab('classes')">🏫 Lớp</button>
+          <button id="mcTabPromote" type="button" class="mc-tab" onclick="mySetManageTab('promote')">🚀 Lên lớp (Năm học mới)</button>
         </div>
 
         <div id="mcPaneYears">
@@ -206,6 +207,34 @@
           <div class="card"><h3>📚 Danh sách lớp</h3><div class="muted">Lớp đã khóa chỉ dùng để tra cứu. Xóa lớp sẽ xóa toàn bộ dữ liệu của lớp (không thể hoàn tác).</div>
             <div class="form-grid" style="margin:10px 0"><div class="field"><label>Lọc theo năm học</label><select id="myClassFilterYear" onchange="myClassFilterChange()"></select></div></div>
             <div class="table-wrap"><table class="table" style="min-width:760px"><thead><tr><th>Lớp</th><th>Năm học</th><th>Khối</th><th>Số tổ</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="myClassBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="mcPanePromote" class="hidden">
+          <div class="card" style="margin-bottom:16px">
+            <h3>🚀 Lên lớp / Chuyển năm học mới (1 chạm)</h3>
+            <p class="muted">Tự động nhân bản danh sách học sinh từ năm học cũ sang năm học mới (ví dụ <b>10A8 → 11A8 → 12A8</b>), <b>giữ nguyên Mã HS</b>, họ tên, phân tổ, nguyên tắc rèn luyện và làm mới sạch dữ liệu điểm danh/rèn luyện cho năm học mới. Lớp khối 12 mặc định bỏ chọn vì đã tốt nghiệp.</p>
+            <div class="form-grid" style="margin-top:10px">
+              <div class="field"><label>Năm học cũ (nguồn) *</label><select id="promoFromYear" onchange="myPromoteRefreshPreview()"></select></div>
+              <div class="field"><label>Năm học mới (đích) *</label><select id="promoToYear" onchange="myPromoteRefreshPreview()"></select></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:10px">
+              <label style="display:inline-flex;align-items:center;gap:7px;font-weight:700;cursor:pointer"><input type="checkbox" id="promoKeepGvcn" checked> Giữ nguyên phân công GVCN đi theo lớp</label>
+              <label style="display:inline-flex;align-items:center;gap:7px;font-weight:700;cursor:pointer"><input type="checkbox" id="promoLockOld"> Tự động khóa các lớp cũ sau khi lên lớp</label>
+            </div>
+            <div id="promoStatus" class="notice" style="display:none;margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <h3 style="margin:0">📋 Danh sách lớp dự kiến lên lớp</h3>
+              <button id="promoRunBtn" class="btn success" type="button" onclick="myRunPromoteClasses()">🚀 Lên lớp hàng loạt ngay</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" style="min-width:760px">
+                <thead><tr><th style="width:48px">Chọn</th><th>Lớp cũ</th><th>Tên lớp mới *</th><th style="width:90px">Khối mới</th><th style="width:90px">Sĩ số</th><th>Ghi chú</th></tr></thead>
+                <tbody id="promoPreviewBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
