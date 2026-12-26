@@ -1,5 +1,5 @@
 /* Sổ Chủ Nhiệm Số — ClassManager Pro Service Worker (Standalone PWA v2026) */
-const CACHE_NAME = 'classmanager-pro-pwa-v2026-3';
+const CACHE_NAME = 'classmanager-pro-pwa-v2026-4';
 const STATIC_ASSETS = [
   './',
   './index.html',
