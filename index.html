@@ -146,6 +146,7 @@
         <button type="button" data-hub="adminhome" onclick="showPage('adminhome')">🛡️ Trang chủ Admin</button>
         <button type="button" data-hub="years" onclick="adminHubGo('years')">🗓️ Năm học</button>
         <button type="button" data-hub="classes" onclick="adminHubGo('classes')">🏫 Lớp</button>
+        <button type="button" data-hub="promote" onclick="adminHubGo('promote')">🚀 Lên lớp</button>
         <button type="button" data-hub="users" onclick="showPage('users')">🔐 Tài khoản & phân quyền</button>
         <button type="button" onclick="adminHubOpenClassChooser()">🚪 Vào lớp làm việc</button>
       </div>
@@ -166,6 +167,7 @@
         <div class="ah-tiles">
           <button type="button" class="ah-tile" onclick="adminHubGo('years')"><span class="ic">🗓️</span><strong>Quản lý năm học</strong><small>Tạo, sửa tên, khóa/mở khóa và xóa năm học.</small></button>
           <button type="button" class="ah-tile" onclick="adminHubGo('classes')"><span class="ic">🏫</span><strong>Quản lý lớp</strong><small>Tạo, sửa, khóa/mở khóa và xóa lớp trong từng năm học.</small></button>
+          <button type="button" class="ah-tile" onclick="adminHubGo('promote')"><span class="ic">🚀</span><strong>Lên lớp (Năm học mới)</strong><small>Nhân bản danh sách học sinh sang năm học mới, giữ nguyên Mã HS chỉ với 1 chạm.</small></button>
           <button type="button" class="ah-tile" onclick="showPage('users')"><span class="ic">🔐</span><strong>Tài khoản & phân quyền</strong><small>Tạo tài khoản GVCN, cấp quyền vào lớp, đặt lại mật khẩu, xóa tài khoản.</small></button>
           <button type="button" class="ah-tile" onclick="adminHubOpenClassChooser()"><span class="ic">🚪</span><strong>Vào lớp làm việc</strong><small>Mở sổ chủ nhiệm của một lớp cụ thể (điểm danh, rèn luyện, báo cáo…).</small></button>
         </div>
@@ -620,10 +622,23 @@
           <div class="actions" style="margin-top:12px"><button class="btn" onclick="createClassUser()">🔐 Tạo tài khoản</button></div>
           <div id="userCreateStatus" class="notice" style="display:none;margin-top:12px"></div>
         </div>
-        <div class="card" style="margin-bottom:16px;border:1px solid #a7f3d0;background:#ecfdf5">
+        <div class="card" id="rbacInfoCard" style="margin-bottom:16px">
           <h3>🛡️ Bảo vệ dữ liệu theo lớp</h3>
           <div class="muted">Giao diện chỉ là lớp bảo vệ thứ nhất. Dữ liệu được khóa bằng RLS Supabase: tài khoản chỉ đọc/ghi các dòng thuộc lớp được cấp trong <b>class_user_roles</b>; Admin hệ thống quản trị toàn bộ; GVCN chỉ vào các lớp được cấp.</div>
           <div id="rbacAuditStatus" class="footer-note">Đang kiểm tra quyền của tài khoản...</div>
+        </div>
+        <div class="toolbar" id="usersFilterBar" style="margin-bottom:12px">
+          <input id="usersSearchInput" type="search" placeholder="🔍 Tìm theo tài khoản, họ tên..." oninput="applyUsersFilter()" style="flex:1;min-width:200px">
+          <select id="usersRoleFilter" onchange="applyUsersFilter()">
+            <option value="">Tất cả vai trò</option>
+            <option value="admin">Admin hệ thống</option>
+            <option value="gvcn">GVCN</option>
+            <option value="officer">Ban cán sự lớp</option>
+          </select>
+          <select id="usersClassFilter" onchange="applyUsersFilter()" class="sysadmin-only">
+            <option value="">Tất cả các lớp</option>
+          </select>
+          <span id="usersCountBadge" class="badge b-blue" style="align-self:center;white-space:nowrap">0 tài khoản</span>
         </div>
         <div class="table-wrap"><table class="table"><thead><tr><th>Tài khoản</th><th>Họ tên</th><th>Vai trò</th><th>Lớp</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="usersBody"></tbody></table></div>
       </section>
